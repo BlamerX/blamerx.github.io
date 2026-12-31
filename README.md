@@ -2,7 +2,7 @@
 
 **Live site:** https://blamerx.github.io
 
-My portfolio as a Data Science & Machine Learning engineer: 10 hand-built projects, Kaggle notebooks, and a competition trail — all in one page, no frameworks, no build step.
+My portfolio as an AI/ML Engineer focused on Generative AI, Agentic RAG, and Data Science: 9 hand-built projects, Kaggle notebooks, and a competition trail — all in one page, no frameworks, no build step.
 
 [![Live](https://img.shields.io/badge/live%20site-blamerx.github.io-9a4f0d?style=for-the-badge)](https://blamerx.github.io)
 [![Kaggle](https://img.shields.io/badge/Kaggle-BlamerX-20BEFF?style=for-the-badge&logo=kaggle&logoColor=white)](https://www.kaggle.com/blamerx)
@@ -15,8 +15,8 @@ My portfolio as a Data Science & Machine Learning engineer: 10 hand-built projec
 - **Skills** — radar profile; every skill tag is proof-backed with the projects that used it
 - **Activity** — Kaggle profile card, GitHub repo feed and contribution heatmap (live from the GitHub API), language split
 - **Journey** — degree, internship and the Kaggle Notebook Expert tier
-- **Projects** — 10 case studies: GAN portraits, Skin Cancer DenseNet121, AQI Flask+XGBoost on Render, Streamlit stock forecaster, BirdCLEF+ 2026, Playground S6E9 and more — each opens a full deep-dive modal
-- **Recognition** — Kaggle Notebook Expert, KPMG SDAIC, Microsoft AI Classroom, Scaler certificates (washi-tape cards, because design matters)
+- **Projects** — 9 case studies: QueryLab (Hybrid RAG & LangGraph), GAN portraits, Skin Cancer DenseNet121, AQI Flask+XGBoost on Render, Streamlit stock forecaster, BirdCLEF+ 2026, Playground S6 and more — each opens a full deep-dive modal
+- **Recognition** — TCS iON Generative AI Essentials (2026), Kaggle Notebook Expert (peak rank 366, Top 1%), KPMG SDAIC, Microsoft AI Classroom, and further certificates
 
 ## Under the hood
 

@@ -4818,7 +4818,42 @@ body.resume-open { overflow: hidden; }
   border: 1px solid var(--border-soft); border-radius: 14px;
   background: var(--bg-2);
 }
+.resume-stage.is-pdfjs { overflow-y: auto; overflow-x: hidden; -webkit-overflow-scrolling: touch; }
 .resume-stage iframe { display: block; width: 100%; height: 100%; border: 0; }
+.resume-stage iframe[hidden],
+.resume-pages[hidden],
+.resume-fallback[hidden] { display: none; }
+
+.resume-pages {
+  display: flex; flex-direction: column; align-items: center; gap: 18px;
+  padding: 18px 14px; min-height: 100%;
+}
+.resume-page {
+  position: relative;
+  background: #fff;
+  border-radius: 6px;
+  box-shadow: 0 12px 32px -12px rgba(26, 24, 21, 0.22), 0 0 0 1px var(--border-soft);
+  overflow: hidden;
+}
+.resume-page canvas { display: block; }
+.resume-link-layer { position: absolute; inset: 0; pointer-events: none; }
+.resume-link-layer a {
+  position: absolute; pointer-events: auto;
+  border-radius: 3px;
+  transition: background 0.16s ease;
+}
+.resume-link-layer a:hover,
+.resume-link-layer a:focus-visible {
+  background: color-mix(in srgb, var(--accent) 16%, transparent);
+  outline: 1px solid color-mix(in srgb, var(--accent) 45%, transparent);
+}
+
+.resume-fallback {
+  display: grid; place-content: center; gap: 8px; justify-items: center;
+  text-align: center; height: 100%; padding: 28px;
+}
+.resume-fallback-title { margin: 0; font-family: var(--serif); font-size: 1.2rem; color: var(--text); }
+.resume-fallback-sub { margin: 0; max-width: 42ch; font-size: 0.92rem; color: var(--muted); line-height: 1.5; }
 
 /* shown until Drive paints the document, then the frame covers it */
 .resume-veil {

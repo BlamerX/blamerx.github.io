@@ -3,7 +3,20 @@
 
   /* month names for contribution-cell tooltips; the donut, rank and tier bars
      are static in the HTML — Kaggle exposes no browser-readable endpoint */
-  const MON = ["January","February","March","April","May","June","July","August","September","October","November","December"];
+  const MON = [
+    "January",
+    "February",
+    "March",
+    "April",
+    "May",
+    "June",
+    "July",
+    "August",
+    "September",
+    "October",
+    "November",
+    "December",
+  ];
 
   const App = {
     config: { github: "BlamerX" },
@@ -62,15 +75,20 @@
         tip.classList.add("on");
         const w = tip.offsetWidth,
           h = tip.offsetHeight;
-        tip.style.left = Math.round(
-          Math.min(Math.max(r.left + r.width / 2 - w / 2, 8), innerWidth - w - 8),
-        ) + "px";
-        tip.style.top = Math.round(
-          r.top - h - 10 >= 4 ? r.top - h - 10 : r.bottom + 10,
-        ) + "px";
+        tip.style.left =
+          Math.round(
+            Math.min(
+              Math.max(r.left + r.width / 2 - w / 2, 8),
+              innerWidth - w - 8,
+            ),
+          ) + "px";
+        tip.style.top =
+          Math.round(r.top - h - 10 >= 4 ? r.top - h - 10 : r.bottom + 10) +
+          "px";
       };
       const hide = () => tip.classList.remove("on");
-      const find = (e) => (e.target.closest ? e.target.closest("[data-tip]") : null);
+      const find = (e) =>
+        e.target.closest ? e.target.closest("[data-tip]") : null;
       document.addEventListener("pointerover", (e) => {
         const t = find(e);
         t ? show(t) : hide();
@@ -177,7 +195,11 @@
       const reduced = this.reduced();
       const run = (el) => {
         const ac = el.getAttribute("data-autocount");
-        if (ac) el.setAttribute("data-count", this.$$(ac).length || el.getAttribute("data-count"));
+        if (ac)
+          el.setAttribute(
+            "data-count",
+            this.$$(ac).length || el.getAttribute("data-count"),
+          );
         const target = parseFloat(el.getAttribute("data-count"));
         const dec = parseInt(el.getAttribute("data-decimals") || "0", 10);
         const suffix = el.getAttribute("data-suffix") || "";
@@ -201,20 +223,18 @@
         };
         requestAnimationFrame(tick);
       };
-      this.observeOnce(
-        this.$$(".stat-num[data-count]"),
-        run,
-        { threshold: 0.4 },
-      );
+      this.observeOnce(this.$$(".stat-num[data-count]"), run, {
+        threshold: 0.4,
+      });
     },
 
     initTyper() {
       const el = this.$("#typer");
       if (!el) return;
       const roles = [
+        "AI / ML Engineer",
+        "Generative AI",
         "Data Science",
-        "Machine Learning",
-        "Deep Learning",
         "Computer Vision",
       ];
       /* deliberately NOT gated on reduced-motion: letter-by-letter typing is
@@ -362,7 +382,9 @@
             f === "all"
               ? cards.length
               : cards.filter((c) =>
-                  (c.getAttribute("data-category") || "").split(/\s+/).includes(f),
+                  (c.getAttribute("data-category") || "")
+                    .split(/\s+/)
+                    .includes(f),
                 ).length;
         btn.addEventListener("click", () => {
           btns.forEach((b) => {
@@ -441,7 +463,8 @@
             "https://github-contributions-api.jogruber.de/v4/" +
               this.config.github +
               "?y=last",
-          { signal: this.sig() });
+            { signal: this.sig() },
+          );
           if (res.ok) {
             days = (await res.json()).contributions;
             try {
@@ -462,19 +485,26 @@
         cells = "";
       for (const d of days) {
         const n = Number(d.count) || 0;
-        const day = String(d.date || "").slice(0, 10).replace(/[^\d-]/g, "");
+        const day = String(d.date || "")
+          .slice(0, 10)
+          .replace(/[^\d-]/g, "");
         const dp = day.split("-").map(Number);
         const dt = new Date(dp[0], (dp[1] || 1) - 1, dp[2] || 1);
         const when = isNaN(dt)
           ? day
-          : MON[dt.getMonth()].slice(0, 3) + " " + dt.getDate() + " " + dt.getFullYear();
+          : MON[dt.getMonth()].slice(0, 3) +
+            " " +
+            dt.getDate() +
+            " " +
+            dt.getFullYear();
         total += n;
         run = n ? run + 1 : 0;
         if (run > best) best = run;
         if (n) active++;
         /* banded by the real count rather than the feed's 0-4 level, so a busy
            day at 25 reads distinctly from one at 6 */
-        const lv = n === 0 ? 0 : n <= 2 ? 1 : n <= 5 ? 2 : n <= 9 ? 3 : n <= 19 ? 4 : 5;
+        const lv =
+          n === 0 ? 0 : n <= 2 ? 1 : n <= 5 ? 2 : n <= 9 ? 3 : n <= 19 ? 4 : 5;
         cells +=
           '<i class="contrib-cell" data-lv="' +
           lv +
@@ -539,7 +569,10 @@
          320px phone can hand over, so the newest week is never clipped */
       const gap = avail < 400 ? 0 : avail < 560 ? 1 : avail < 800 ? 2 : 3;
       const ideal = (avail - (weeks - 1) * gap) / weeks;
-      wrap.style.setProperty("--cs", Math.max(3, Math.min(13, Math.floor(ideal))) + "px");
+      wrap.style.setProperty(
+        "--cs",
+        Math.max(3, Math.min(13, Math.floor(ideal))) + "px",
+      );
       wrap.style.setProperty("--cg", gap + "px");
     },
 
@@ -565,7 +598,6 @@
       }
       box.innerHTML = out;
     },
-
 
     /* ---- contest rating dials -------------------------------------------
        Shared 800-2000 scale: needle angle = 0.2deg per rating point, so the
@@ -757,10 +789,14 @@
       const u = j.result[0];
       this.cpRender("cf", u.rating);
       const val = this.$('[data-cp="cf-val"]');
-      const rank = u.rank ? u.rank.charAt(0).toUpperCase() + u.rank.slice(1) : "unranked";
+      const rank = u.rank
+        ? u.rank.charAt(0).toUpperCase() + u.rank.slice(1)
+        : "unranked";
       if (val) val.textContent = u.rating + " · " + rank;
       const sub = this.$('[data-cp="cf-sub"]');
-      if (sub) sub.textContent = u.rating === u.maxRating ? "= MAX" : "MAX " + u.maxRating;
+      if (sub)
+        sub.textContent =
+          u.rating === u.maxRating ? "= MAX" : "MAX " + u.maxRating;
       const peak = this.$('[data-cp="cf-peak"]');
       if (peak) peak.textContent = u.maxRating;
       if (u.registrationTimeSeconds) {
@@ -768,7 +804,10 @@
         const joined = this.$('[data-cp="cf-joined"]');
         if (joined)
           joined.textContent =
-            "JanFebMarAprMayJunJulAugSepOctNovDec".slice(d.getMonth() * 3, d.getMonth() * 3 + 3) +
+            "JanFebMarAprMayJunJulAugSepOctNovDec".slice(
+              d.getMonth() * 3,
+              d.getMonth() * 3 + 3,
+            ) +
             " " +
             String(d.getFullYear()).slice(2);
       }
@@ -890,9 +929,7 @@
             ["easy", "medium", "hard"]
               .map((d) => {
                 const raw = g(d + "-solved-count");
-                return raw
-                  ? d + " " + raw.replace(/\s*\/\s*/, " of ")
-                  : null;
+                return raw ? d + " " + raw.replace(/\s*\/\s*/, " of ") : null;
               })
               .filter(Boolean)
               .join(", ") +
@@ -918,12 +955,15 @@
           put('[data-cp="lc-acc"]', hit.data.acc);
           return;
         }
-        const r = await fetch("https://r.jina.ai/https://leetcode.com/BlamerX/", {
-          signal:
-            typeof AbortSignal !== "undefined" && AbortSignal.timeout
-              ? AbortSignal.timeout(15000)
-              : undefined,
-        });
+        const r = await fetch(
+          "https://r.jina.ai/https://leetcode.com/BlamerX/",
+          {
+            signal:
+              typeof AbortSignal !== "undefined" && AbortSignal.timeout
+                ? AbortSignal.timeout(15000)
+                : undefined,
+          },
+        );
         if (!r.ok) return;
         const txt = await r.text();
         const badge = (txt.match(/\nLevel\s*\n+([A-Za-z]+)/) || [])[1];
@@ -933,7 +973,10 @@
         try {
           sessionStorage.setItem(
             key,
-            JSON.stringify({ ts: Date.now(), data: { badge: badge, acc: acc } }),
+            JSON.stringify({
+              ts: Date.now(),
+              data: { badge: badge, acc: acc },
+            }),
           );
         } catch (e) {}
         put('[data-cp="lc-badge"]', badge);
@@ -950,18 +993,22 @@
       const key = "ccProfile";
       try {
         const hit = JSON.parse(sessionStorage.getItem(key) || "0");
-        if (hit && hit.v === 2 && Date.now() - hit.ts < 18e5) return this.applyCc(hit.data);
+        if (hit && hit.v === 2 && Date.now() - hit.ts < 18e5)
+          return this.applyCc(hit.data);
       } catch (e) {}
-      const r = await fetch("https://r.jina.ai/https://www.codechef.com/users/blamerx", {
-        headers: {
-          "X-Return-Format": "html",
-          "X-Target-Selector": ".user-profile-container",
+      const r = await fetch(
+        "https://r.jina.ai/https://www.codechef.com/users/blamerx",
+        {
+          headers: {
+            "X-Return-Format": "html",
+            "X-Target-Selector": ".user-profile-container",
+          },
+          signal:
+            typeof AbortSignal !== "undefined" && AbortSignal.timeout
+              ? AbortSignal.timeout(15000)
+              : undefined,
         },
-        signal:
-          typeof AbortSignal !== "undefined" && AbortSignal.timeout
-            ? AbortSignal.timeout(15000)
-            : undefined,
-      });
+      );
       if (!r.ok) throw new Error("cc");
       const doc = new DOMParser().parseFromString(await r.text(), "text/html");
       const a = doc.querySelector(".rating-container .rating");
@@ -981,11 +1028,13 @@
         const v = Number(n.textContent.replace(/,/g, ""));
         const label = li.textContent.toLowerCase();
         if (/global/.test(label) && ranks.global == null) ranks.global = v;
-        else if (/country/.test(label) && ranks.country == null) ranks.country = v;
+        else if (/country/.test(label) && ranks.country == null)
+          ranks.country = v;
       });
       const badges = [...doc.querySelectorAll(".widget.badges .badge")]
         .map((b) => {
-          const title = (b.querySelector(".badge__title") || {}).textContent || "";
+          const title =
+            (b.querySelector(".badge__title") || {}).textContent || "";
           const m = title.match(/^(.+?)\s*-\s*(\w+)\s+Badge/i);
           return m ? { name: m[1].trim(), tier: m[2] } : null;
         })
@@ -1000,7 +1049,10 @@
         badges: badges,
       };
       try {
-        sessionStorage.setItem(key, JSON.stringify({ v: 2, ts: Date.now(), data: data }));
+        sessionStorage.setItem(
+          key,
+          JSON.stringify({ v: 2, ts: Date.now(), data: data }),
+        );
       } catch (e) {}
       return this.applyCc(data);
     },
@@ -1012,7 +1064,9 @@
       const val = this.$('[data-cp="cc-val"]');
       if (val)
         val.textContent =
-          d.rating + (star ? " · " + star : "") + (d.max ? " · " + d.max + " max" : "");
+          d.rating +
+          (star ? " · " + star : "") +
+          (d.max ? " · " + d.max + " max" : "");
       const set = (k, v, comma) => {
         const el = this.$('[data-cp="' + k + '"]');
         if (el && v != null) el.textContent = comma ? this.fmtNumber(v) : v;
@@ -1069,10 +1123,13 @@
       this.setSyncPill("github", "loading", "Connecting");
       let anySuccess = false;
       try {
-        const r = await fetch("https://api.github.com/users/" + this.config.github, {
-          headers: { Accept: "application/vnd.github+json" },
-          signal: this.sig(),
-        });
+        const r = await fetch(
+          "https://api.github.com/users/" + this.config.github,
+          {
+            headers: { Accept: "application/vnd.github+json" },
+            signal: this.sig(),
+          },
+        );
         if (r.ok) {
           const data = await r.json();
           this.applyAll("github", {
@@ -1124,18 +1181,29 @@
         fetch(
           "https://api.github.com/search/issues?q=author:" +
             encodeURIComponent(this.config.github) +
-            "+" + kind + "&per_page=1",
-          { headers: { Accept: "application/vnd.github+json" }, signal: this.sig() },
+            "+" +
+            kind +
+            "&per_page=1",
+          {
+            headers: { Accept: "application/vnd.github+json" },
+            signal: this.sig(),
+          },
         )
           .then((r) => (r.ok ? r.json() : Promise.reject(r.status)))
           .then((j) => j.total_count);
       try {
-        const [prs, issues] = await Promise.all([q("type:pr"), q("type:issue")]);
+        const [prs, issues] = await Promise.all([
+          q("type:pr"),
+          q("type:issue"),
+        ]);
         this.applyAll("github", { prs: prs, issues: issues });
         try {
           sessionStorage.setItem(
             key,
-            JSON.stringify({ data: { prs: prs, issues: issues }, ts: Date.now() }),
+            JSON.stringify({
+              data: { prs: prs, issues: issues },
+              ts: Date.now(),
+            }),
           );
         } catch (e) {}
         return true;
@@ -1186,7 +1254,10 @@
            September can land between two October pushes */
         list.sort((a, b) => Date.parse(b.w) - Date.parse(a.w));
         try {
-          sessionStorage.setItem(key, JSON.stringify({ data: list, ts: Date.now() }));
+          sessionStorage.setItem(
+            key,
+            JSON.stringify({ data: list, ts: Date.now() }),
+          );
         } catch (e) {}
         this.applyAct(list);
       } catch (e) {
@@ -1215,7 +1286,9 @@
       }
       /* stars and forks are not work on a repo, so they count nowhere in
          this card — not in the tiles and not in the feed */
-      const work = list.filter((e) => e.t !== "WatchEvent" && e.t !== "ForkEvent");
+      const work = list.filter(
+        (e) => e.t !== "WatchEvent" && e.t !== "ForkEvent",
+      );
       let pushes = 0;
       let opened = 0;
       const repos = new Set();
@@ -1231,7 +1304,8 @@
 
       const pushBy = new Map();
       for (const e of work) {
-        if (e.t === "PushEvent" && e.r) pushBy.set(e.r, (pushBy.get(e.r) || 0) + 1);
+        if (e.t === "PushEvent" && e.r)
+          pushBy.set(e.r, (pushBy.get(e.r) || 0) + 1);
       }
       const top = Array.from(pushBy.entries())
         .sort((a, b) => b[1] - a[1])
@@ -1239,22 +1313,31 @@
       const box = this.$("#actTop");
       if (box) {
         const max = top.length ? top[0][1] : 1;
-        box.innerHTML = top
-          .map(
-            (t) =>
-              '<a class="act-toprow" href="https://github.com/' +
-              this.esc(t[0]) +
-              '" target="_blank" rel="noopener">' +
-              '<span class="act-name">' + this.esc(this.actName(t[0])) + "</span>" +
-              '<i class="act-bar"><b style="width:' + ((t[1] / max) * 100).toFixed(1) + '%"></b></i>' +
-              '<span class="act-n">' + t[1] + "</span></a>",
-          )
-          .join("") || '<div class="act-empty">No pushes in this window.</div>';
+        box.innerHTML =
+          top
+            .map(
+              (t) =>
+                '<a class="act-toprow" href="https://github.com/' +
+                this.esc(t[0]) +
+                '" target="_blank" rel="noopener">' +
+                '<span class="act-name">' +
+                this.esc(this.actName(t[0])) +
+                "</span>" +
+                '<i class="act-bar"><b style="width:' +
+                ((t[1] / max) * 100).toFixed(1) +
+                '%"></b></i>' +
+                '<span class="act-n">' +
+                t[1] +
+                "</span></a>",
+            )
+            .join("") ||
+          '<div class="act-empty">No pushes in this window.</div>';
         if (top.length) {
           box.setAttribute(
             "aria-label",
             "Pushes by repository, busiest first: " +
-              top.map((t) => this.actName(t[0]) + " " + t[1]).join(", ") + ".",
+              top.map((t) => this.actName(t[0]) + " " + t[1]).join(", ") +
+              ".",
           );
         }
       }
@@ -1301,10 +1384,8 @@
       let verb = "";
       let href = "https://github.com/" + e.r;
       if (e.t === "PushEvent") verb = "pushed to";
-      else if (e.t === "CreateEvent" && e.f)
-        verb = "created " + this.actRef(e);
-      else if (e.t === "DeleteEvent" && e.f)
-        verb = "deleted " + this.actRef(e);
+      else if (e.t === "CreateEvent" && e.f) verb = "created " + this.actRef(e);
+      else if (e.t === "DeleteEvent" && e.f) verb = "deleted " + this.actRef(e);
       else if (e.t === "PublicEvent") verb = "made public";
       else if (e.t === "PullRequestEvent" && e.n) {
         if (/merge/i.test(e.a)) verb = "merged PR #" + e.n;
@@ -1335,10 +1416,18 @@
               ? Math.floor(m / 1440) + "d ago"
               : this.relWhen(e.w);
       return (
-        '<a class="act-row" href="' + href + '" target="_blank" rel="noopener">' +
-        '<span class="act-verb">' + this.esc(verb) + "</span>" +
-        '<span class="act-repo">' + this.esc(shown) + "</span>" +
-        '<span class="act-when">' + this.esc(when) + "</span></a>"
+        '<a class="act-row" href="' +
+        href +
+        '" target="_blank" rel="noopener">' +
+        '<span class="act-verb">' +
+        this.esc(verb) +
+        "</span>" +
+        '<span class="act-repo">' +
+        this.esc(shown) +
+        "</span>" +
+        '<span class="act-when">' +
+        this.esc(when) +
+        "</span></a>"
       );
     },
 
@@ -1362,7 +1451,10 @@
           "https://api.github.com/search/repositories?q=user:" +
             encodeURIComponent(this.config.github) +
             "+fork:false&per_page=100",
-          { headers: { Accept: "application/vnd.github+json" }, signal: this.sig() },
+          {
+            headers: { Accept: "application/vnd.github+json" },
+            signal: this.sig(),
+          },
         );
         if (!r.ok) throw new Error(r.status);
         const list = ((await r.json()).items || []).map((x) => ({
@@ -1374,7 +1466,10 @@
         }));
         if (!list.length) throw new Error("empty");
         try {
-          sessionStorage.setItem(key, JSON.stringify({ data: list, ts: Date.now() }));
+          sessionStorage.setItem(
+            key,
+            JSON.stringify({ data: list, ts: Date.now() }),
+          );
         } catch (e) {}
         return list;
       })();
@@ -1405,11 +1500,19 @@
     },
     skillProof: {
       Python: ["querylab", "aqi", "playground", "stock"],
+      SQL: ["querylab", "aqi"],
       MySQL: ["aqi"],
       TensorFlow: ["gan", "skin", "birdclef"],
       Keras: ["age", "gan"],
       "Scikit-learn": ["aqi"],
+      XGBoost: ["aqi", "playground"],
+      LightGBM: ["aqi", "playground"],
+      CatBoost: ["aqi", "playground"],
       OpenCV: ["skin", "sign", "age"],
+      Pandas: ["aqi", "playground", "stock"],
+      NumPy: ["aqi", "playground", "gan"],
+      Plotly: ["aqi", "stock"],
+      Seaborn: ["aqi", "skin", "sign"],
       Streamlit: ["stock"],
       Flask: ["aqi"],
       LangGraph: ["querylab"],
@@ -1418,6 +1521,10 @@
       "Hybrid RAG": ["querylab"],
       "RRF Fusion": ["querylab"],
       Reranking: ["querylab"],
+      LLMs: ["querylab"],
+      Embeddings: ["querylab"],
+      "Prompt Engineering": ["querylab"],
+      "AI Agents": ["querylab"],
       "Voice AI": ["querylab"],
       JavaScript: ["querylab"],
       FastAPI: ["querylab"],
@@ -1457,7 +1564,10 @@
         if (h)
           h.insertAdjacentHTML(
             "beforeend",
-            '<span class="sg-count">\u2192 ' + set.size + (set.size === 1 ? " project" : " projects") + "</span>",
+            '<span class="sg-count">\u2192 ' +
+              set.size +
+              (set.size === 1 ? " project" : " projects") +
+              "</span>",
           );
       });
     },
@@ -1611,12 +1721,15 @@
         approach:
           "<strong>Shared Hybrid Retrieval:</strong> One reusable module streams PDF/DOCX/MD lazily into overlapping 1,000-char chunks, caches L2-normalized float32 embeddings in local SQLite (SHA-256 deduplicated, provider-locked per collection), fuses parallel BM25 + dense hits via RRF (c=60), and reranks with Cohere → Jina fallback.<br><br><strong>Orchestration &amp; Reliability:</strong> Four stateful LangGraph agents share SqliteSaver checkpoints, strict Pydantic discriminated unions, global auto-summarization, live 4-state health dots, multi-provider LLM failover, and a 2-worker concurrency guard (HTTP 429 fail-fast) to stay stable inside 512 MB RAM.",
         outcome:
-          "Four live studios verified end-to-end on Render: grounded Q&amp;A (~1.6s, inline [id: source] citations &amp; web-vs-AI image provenance), Blog Writer (dynamic Mermaid/SVG vs FLUX selection with CSP sandbox), 16:9 Slide Deck Studio (auto-repaired Mermaid diagrams, swipe navigation &amp; speaker-note TTS), and text-only adaptive Quiz Studio (hints, streak HUD &amp; retry missed). Verified Blog Writer and Slide Deck executing concurrently without crashing.",
+          "Four live studios verified end-to-end on Render (21 live LLM benchmarks, 13/13 API checks passed): grounded Q&amp;A (~1.6s, inline [id: source] citations &amp; web-vs-AI image provenance), Blog Writer (dynamic Mermaid/SVG vs FLUX selection with CSP sandbox), 16:9 Slide Deck Studio (auto-repaired Mermaid diagrams, swipe navigation &amp; speaker-note TTS), and text-only adaptive Quiz Studio (hints, streak HUD &amp; retry missed). Verified Blog Writer and Slide Deck executing concurrently without crashing.",
         facts: [
           ["4", "LangGraph studios + SQLite checkpoints"],
-          ["512 MB", "Render Free RAM · 2-worker cap"],
-          ["~1.6s", "Grounded Hybrid Q&amp;A latency"],
-          ["Stack", "FastAPI · LangGraph · LangChain · Pydantic · SQLite · Mermaid · Tavily · Cohere · Jina · Piper · Whisper"],
+          ["21", "live LLM benchmarks · 13/13 API checks"],
+          ["~1.6s", "Grounded Hybrid Q&amp;A · 512 MB RAM"],
+          [
+            "Stack",
+            "FastAPI · LangGraph · LangChain · Pydantic · SQLite · Mermaid · Tavily · Cohere · Jina · Piper · Whisper",
+          ],
         ],
       },
       sign: {
@@ -1659,10 +1772,10 @@
         outcome:
           "One click gives a city's predicted AQI with personalised health guidance; the whole pipeline runs on a live Render deployment.",
         facts: [
-          ["10+", "models benchmarked"],
+          ["470+", "Indian cities scraped"],
+          ["2.3 MSE", "best model across 10+ tested"],
           ["Live", "aqi-vov2.onrender.com"],
           ["Stack", "Python · Flask · XGBoost · LightGBM · CatBoost"],
-          ["Extras", "Auto-refresh · Interactive charts"],
         ],
       },
       playground: {
@@ -1879,14 +1992,26 @@
       const flow = c.flow
         .map(
           (f, i) =>
-            '<span style="--i:' + i + '"><b>' + (i + 1) + "</b>" + f + "</span>",
+            '<span style="--i:' +
+            i +
+            '"><b>' +
+            (i + 1) +
+            "</b>" +
+            f +
+            "</span>",
         )
         .join("<i>\u2192</i>");
       this.$("#caseBody").innerHTML =
-        '<p class="case-kicker">Deep dive \u00b7 ' + c.kicker + "</p>" +
-        '<h3 class="case-title" id="caseTitle">' + c.title + "</h3>" +
+        '<p class="case-kicker">Deep dive \u00b7 ' +
+        c.kicker +
+        "</p>" +
+        '<h3 class="case-title" id="caseTitle">' +
+        c.title +
+        "</h3>" +
         '<div class="case-cols"><div class="case-main">' +
-        "<h4>The problem</h4><p>" + c.problem + "</p>" +
+        "<h4>The problem</h4><p>" +
+        c.problem +
+        "</p>" +
         "<h4>" +
         (c.flowTitle || "Approach") +
         '</h4><div class="flow">' +
@@ -1895,9 +2020,12 @@
         c.approach +
         "</p><h4>Outcome</h4><p>" +
         c.outcome +
-        "</p></div><aside class=\"case-facts\">" +
+        '</p></div><aside class="case-facts">' +
         c.facts
-          .map((f) => '<div class="case-fact"><b>' + f[0] + "</b>" + f[1] + "</div>")
+          .map(
+            (f) =>
+              '<div class="case-fact"><b>' + f[0] + "</b>" + f[1] + "</div>",
+          )
           .join("") +
         "</aside></div>";
       this._caseName = name;
@@ -1973,29 +2101,240 @@
       });
     },
 
-    /* preview the CV in-page instead of shipping the visitor to Drive */
-    RESUME_BASE: "https://drive.google.com/file/d/1sLPLNhHqkDzfMtl0Afeg8qD6gMEyFpLW/preview",
+    /* fetch the live PDF bytes directly from Google Drive (CORS enabled on
+       drive.usercontent.google.com) and render them in-page via PDF.js — no
+       local copy to keep in sync, no Drive /preview hangs, no forced downloads.
+       Falls back cleanly to the Drive /preview iframe or direct links if needed. */
+    RESUME_ID: "1sLPLNhHqkDzfMtl0Afeg8qD6gMEyFpLW",
+    PDFJS_CDN:
+      "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js",
+    PDFJS_WORKER:
+      "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js",
+
+    resumeFetchUrl() {
+      return (
+        "https://drive.usercontent.google.com/download?id=" +
+        this.RESUME_ID +
+        "&export=download&confirm=t&r=" +
+        Date.now()
+      );
+    },
+
+    resumePreviewUrl() {
+      return (
+        "https://drive.google.com/file/d/" +
+        this.RESUME_ID +
+        "/preview"
+      );
+    },
+
+    loadPdfJs() {
+      if (window.pdfjsLib) return Promise.resolve(window.pdfjsLib);
+      if (this._pdfjsPromise) return this._pdfjsPromise;
+      this._pdfjsPromise = new Promise((resolve, reject) => {
+        const s = document.createElement("script");
+        s.src = this.PDFJS_CDN;
+        s.async = true;
+        const t = setTimeout(() => reject(new Error("pdfjs-timeout")), 8000);
+        s.onload = () => {
+          clearTimeout(t);
+          if (!window.pdfjsLib) return reject(new Error("pdfjs-missing"));
+          window.pdfjsLib.GlobalWorkerOptions.workerSrc = this.PDFJS_WORKER;
+          resolve(window.pdfjsLib);
+        };
+        s.onerror = () => {
+          clearTimeout(t);
+          reject(new Error("pdfjs-load-error"));
+        };
+        document.head.appendChild(s);
+      });
+      return this._pdfjsPromise;
+    },
+
+    async fetchResumeBytes() {
+      const ctrl =
+        typeof AbortController === "function" ? new AbortController() : null;
+      const t = ctrl ? setTimeout(() => ctrl.abort(), 12000) : null;
+      try {
+        const res = await fetch(this.resumeFetchUrl(), {
+          credentials: "omit",
+          cache: "no-store",
+          signal: ctrl ? ctrl.signal : undefined,
+        });
+        if (!res.ok) throw new Error("drive-http-" + res.status);
+        const buf = await res.arrayBuffer();
+        const head = new Uint8Array(buf, 0, Math.min(5, buf.byteLength));
+        /* guard against Drive HTML confirmation/quota pages */
+        if (
+          head.length < 5 ||
+          head[0] !== 0x25 || // %
+          head[1] !== 0x50 || // P
+          head[2] !== 0x44 || // D
+          head[3] !== 0x46 || // F
+          head[4] !== 0x2d    // -
+        ) {
+          throw new Error("drive-not-pdf");
+        }
+        return new Uint8Array(buf);
+      } finally {
+        if (t) clearTimeout(t);
+      }
+    },
+
+    async renderResumePdf(pagesEl, stage) {
+      const [pdfjsLib, bytes] = await Promise.all([
+        this.loadPdfJs(),
+        this.fetchResumeBytes(),
+      ]);
+      const doc = await pdfjsLib.getDocument({ data: bytes }).promise;
+      pagesEl.innerHTML = "";
+      const stageW = Math.max(
+        320,
+        Math.min(980, (stage.clientWidth || 920) - 32),
+      );
+      const dpr = Math.min(2, window.devicePixelRatio || 1);
+
+      for (let num = 1; num <= doc.numPages; num++) {
+        const page = await doc.getPage(num);
+        const baseVp = page.getViewport({ scale: 1 });
+        const scale = stageW / baseVp.width;
+        const vp = page.getViewport({ scale });
+
+        const wrap = document.createElement("div");
+        wrap.className = "resume-page";
+        wrap.style.width = vp.width + "px";
+        wrap.style.maxWidth = "100%";
+
+        const canvas = document.createElement("canvas");
+        canvas.width = Math.floor(vp.width * dpr);
+        canvas.height = Math.floor(vp.height * dpr);
+        canvas.style.width = "100%";
+        canvas.style.height = "auto";
+
+        const ctx = canvas.getContext("2d");
+        ctx.scale(dpr, dpr);
+        wrap.appendChild(canvas);
+
+        await page.render({ canvasContext: ctx, viewport: vp }).promise;
+
+        /* overlay clickable links from PDF annotations */
+        try {
+          const anns = await page.getAnnotations();
+          const linkLayer = document.createElement("div");
+          linkLayer.className = "resume-link-layer";
+          anns.forEach((ann) => {
+            if (ann.subtype !== "Link" || !ann.url) return;
+            const rect = vp.convertToViewportRectangle(ann.rect);
+            const left = (Math.min(rect[0], rect[2]) / vp.width) * 100;
+            const top = (Math.min(rect[1], rect[3]) / vp.height) * 100;
+            const width = (Math.abs(rect[2] - rect[0]) / vp.width) * 100;
+            const height = (Math.abs(rect[3] - rect[1]) / vp.height) * 100;
+            const a = document.createElement("a");
+            a.href = ann.url;
+            if (!/^mailto:/i.test(ann.url)) {
+              a.target = "_blank";
+              a.rel = "noopener noreferrer";
+            }
+            a.setAttribute(
+              "aria-label",
+              ann.url.replace(/^mailto:/i, "Email "),
+            );
+            a.style.left = left + "%";
+            a.style.top = top + "%";
+            a.style.width = width + "%";
+            a.style.height = height + "%";
+            linkLayer.appendChild(a);
+          });
+          if (linkLayer.childElementCount) wrap.appendChild(linkLayer);
+        } catch (e) {}
+
+        pagesEl.appendChild(wrap);
+      }
+      this._resumeRendered = true;
+    },
+
+    showResumeFallback(stage, pagesEl, fr, fb) {
+      if (pagesEl) pagesEl.hidden = true;
+      if (fr) fr.hidden = true;
+      if (fb) fb.hidden = false;
+      if (stage) {
+        stage.classList.remove("is-pdfjs");
+        stage.classList.add("resume-ready");
+      }
+    },
+
+    openResumeIframe(stage, pagesEl, fr, fb) {
+      if (pagesEl) pagesEl.hidden = true;
+      if (fb) fb.hidden = true;
+      if (stage) stage.classList.remove("is-pdfjs");
+      if (!fr) return this.showResumeFallback(stage, pagesEl, fr, fb);
+      const url = this.resumePreviewUrl();
+      fr.hidden = false;
+      clearTimeout(this._resumeTimer);
+      this._resumeTimer = setTimeout(() => {
+        if (stage && !stage.classList.contains("resume-ready")) {
+          this.showResumeFallback(stage, pagesEl, fr, fb);
+        }
+      }, 6500);
+      if (fr.getAttribute("data-src") !== url) {
+        fr.setAttribute("data-src", url);
+        fr.src = url;
+      } else if (stage) {
+        stage.classList.add("resume-ready");
+      }
+    },
 
     openResume() {
       const ov = this.$("#resumeOverlay");
       if (!ov) return;
       const fr = this.$("#resumeFrame"),
-        stage = this.$(".resume-stage");
-      /* Drive answers with the current file, never the visitor's cached copy */
-      if (fr && stage) {
-        stage.classList.remove("resume-ready");
-        fr.src = this.RESUME_BASE + "?r=" + Date.now();
-      }
+        stage = this.$(".resume-stage"),
+        pagesEl = this.$("#resumePages"),
+        fb = this.$("#resumeFallback");
+
       this._resumeTrigger = this.$("#resumeBtn");
       ov.hidden = false;
       document.body.classList.add("resume-open");
       const close = this.$("#resumeClose");
       if (close) close.focus();
+
+      if (this._resumeRendered && pagesEl && stage) {
+        if (fr) fr.hidden = true;
+        if (fb) fb.hidden = true;
+        pagesEl.hidden = false;
+        stage.classList.add("is-pdfjs", "resume-ready");
+        return;
+      }
+
+      if (stage) stage.classList.remove("resume-ready");
+      if (fb) fb.hidden = true;
+
+      if (!pagesEl) {
+        this.openResumeIframe(stage, pagesEl, fr, fb);
+        return;
+      }
+
+      if (this._resumeLoading) return;
+      this._resumeLoading = true;
+      pagesEl.hidden = false;
+      if (fr) fr.hidden = true;
+      if (stage) stage.classList.add("is-pdfjs");
+      this.renderResumePdf(pagesEl, stage)
+        .then(() => {
+          this._resumeLoading = false;
+          if (stage) stage.classList.add("resume-ready");
+        })
+        .catch(() => {
+          this._resumeLoading = false;
+          this._pdfjsPromise = null;
+          this.openResumeIframe(stage, pagesEl, fr, fb);
+        });
     },
 
     closeResume() {
       const ov = this.$("#resumeOverlay");
       if (!ov || ov.hidden) return;
+      clearTimeout(this._resumeTimer);
       ov.hidden = true;
       document.body.classList.remove("resume-open");
       const back = this._resumeTrigger;
@@ -2007,14 +2346,27 @@
         ov = this.$("#resumeOverlay");
       if (!btn || !ov) return;
       const fr = this.$("#resumeFrame");
-      if (fr)
+      if (fr) {
         fr.addEventListener("load", () => {
           if (fr.getAttribute("src") === "about:blank") return;
+          clearTimeout(this._resumeTimer);
           const stage = this.$(".resume-stage");
           if (stage) stage.classList.add("resume-ready");
         });
+        fr.addEventListener("error", () => {
+          clearTimeout(this._resumeTimer);
+          this.showResumeFallback(
+            this.$(".resume-stage"),
+            this.$("#resumePages"),
+            fr,
+            this.$("#resumeFallback"),
+          );
+        });
+      }
       btn.addEventListener("click", () => this.openResume());
-      this.$("#resumeClose").addEventListener("click", () => this.closeResume());
+      this.$("#resumeClose").addEventListener("click", () =>
+        this.closeResume(),
+      );
       ov.addEventListener("click", (e) => {
         if (e.target === ov) this.closeResume();
       });
@@ -2026,9 +2378,9 @@
     /* normalize stroke lengths once so band icons can self-draw via CSS */
     initBandDraw() {
       this.$$(".pc-band-icon svg").forEach((s) =>
-        s.querySelectorAll("path,circle,rect").forEach((el) =>
-          el.setAttribute("pathLength", 100),
-        ),
+        s
+          .querySelectorAll("path,circle,rect")
+          .forEach((el) => el.setAttribute("pathLength", 100)),
       );
     },
 
