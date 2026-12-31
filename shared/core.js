@@ -188,6 +188,25 @@
       return mo < 12 ? mo + "mo ago" : Math.floor(mo / 12) + "y ago";
     },
 
+    /* keep Tab focus inside an open dialog (shared by case-study and resume modals) */
+    trapFocus(e, container) {
+      if (e.key !== "Tab" || !container) return;
+      const items = this.$$(
+        "a[href], button:not([disabled]), [tabindex]:not([tabindex='-1'])",
+        container,
+      ).filter((el) => el.offsetParent !== null);
+      if (!items.length) return;
+      const first = items[0],
+        last = items[items.length - 1];
+      if (e.shiftKey && document.activeElement === first) {
+        e.preventDefault();
+        last.focus();
+      } else if (!e.shiftKey && document.activeElement === last) {
+        e.preventDefault();
+        first.focus();
+      }
+    },
+
     /* which project cards actually used each skill — hovering a tag
        opens a popover whose entries jump straight to that card */
 

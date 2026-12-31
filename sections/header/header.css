@@ -261,6 +261,10 @@
 
 .site-header.scrolled .header-inner { height: 60px; }
 
+.site-header.scrolled {
+  box-shadow: 0 8px 24px -18px rgba(26, 24, 21, 0.28);
+}
+
 .site-header .brand { padding: 0 10px 9px; gap: 11px; font-size: 1.15rem; }
 
 /* three window-control dots: one radial-gradient trio, --text/--bronze/--silver all live in :root */

@@ -512,8 +512,6 @@
 
 #skills #sg-frameworks { --cat: var(--cat-ml); }
 
-#skills #sg-dataviz { --cat: var(--cat-vision); }
-
 #skills #sg-tools { --cat: var(--cat-web); }
 
 /* ---- the stack-deck: layered-card shadow, widening with a 2px up-left slide ---- */

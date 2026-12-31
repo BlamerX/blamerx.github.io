@@ -15,16 +15,16 @@
           "Normalise &amp; augment",
           "Generator vs discriminator",
           "Adversarial tuning",
-          "Blind gallery test",
+          "Gallery comparison",
         ],
         approach:
-          "The two networks were trained head-to-head: every discriminator upgrade forced the generator to chase real brushwork, and heavy augmentation kept the small dataset from being memorised.",
+          "The two networks were trained head-to-head while monitoring generator and discriminator losses, with image augmentation to reduce memorisation on the painting set.",
         outcome:
-          "Generated portraits blend into the source gallery around 80% of the time — the Beyond the Canvas notebook documents the duel curves.",
+          "Generated painterly portraits documented alongside training loss curves in the Beyond the Canvas notebook.",
         facts: [
           ["10k+", "WikiArt paintings"],
-          ["80%", "judge-blend rate"],
-          ["Stack", "Python · TensorFlow · Keras"],
+          ["GAN", "TensorFlow · Keras"],
+          ["Losses", "G vs D curves logged"],
           ["Notebook", "Beyond the Canvas"],
         ],
       },
@@ -43,7 +43,7 @@
         approach:
           "An ImageNet-pretrained DenseNet121 was fine-tuned behind a rotation, flip, zoom and colour-shift augmentation pipeline that multiplies rare classes instead of letting them drown.",
         outcome:
-          "90%+ accuracy across all seven clinical classes; the notebook is the top-voted work on the Kaggle profile with 160+ votes.",
+          "90%+ overall validation accuracy across the 7-class dataset; the notebook is the top-voted work on the Kaggle profile with 160+ votes.",
         facts: [
           ["7", "clinical classes"],
           ["9k+", "dermoscopic images"],
@@ -67,7 +67,7 @@
         approach:
           "An LSTM reads rolling windows of daily price data, and the whole pipeline is wrapped in a Streamlit interface — enter any Yahoo Finance ticker and get the next 5-trading-day forecast with its back-test chart.",
         outcome:
-          "Permanently live on Streamlit Cloud — anyone can stress-test the model on their own ticker in ten seconds.",
+          "Hosted on Streamlit Cloud — enter a Yahoo Finance ticker to view a 5-trading-day LSTM forecast and back-test chart.",
         facts: [
           ["5-day", "forecast horizon"],
           ["Live", "streamlit.app deployment"],
@@ -79,7 +79,7 @@
         kicker: "Gen-AI · Hybrid RAG &amp; LangGraph",
         title: "QueryLab — Hybrid RAG Workspace",
         problem:
-          "Production Hybrid RAG stacks break on Render Free (512 MB RAM, 0.1 vCPU) — local PyTorch rerankers, Docling layout models and managed vector DBs either trigger immediate OOM crashes or require paid tiers and credit cards.",
+          "Production Hybrid RAG stacks struggle on Render Free (512 MB RAM, 0.1 vCPU) — local PyTorch rerankers and layout models quickly hit OOM limits, while managed vector DBs add external service setup or paid-tier limits.",
         flow: [
           "Lazy stream &amp; 1k/150 chunk",
           "BM25 &#8741; SQLite dense (768d)",
@@ -91,11 +91,11 @@
         approach:
           "<strong>Shared Hybrid Retrieval:</strong> One reusable module streams PDF/DOCX/MD lazily into overlapping 1,000-char chunks, caches L2-normalized float32 embeddings in local SQLite (SHA-256 deduplicated, provider-locked per collection), fuses parallel BM25 + dense hits via RRF (c=60), and reranks with Cohere → Jina fallback.<br><br><strong>Orchestration &amp; Reliability:</strong> Four stateful LangGraph agents share SqliteSaver checkpoints, strict Pydantic discriminated unions, global auto-summarization, live 4-state health dots, multi-provider LLM failover, and a 2-worker concurrency guard (HTTP 429 fail-fast) to stay stable inside 512 MB RAM.",
         outcome:
-          "Four live studios verified end-to-end on Render (21 live LLM benchmarks, 13/13 API checks passed): grounded Q&amp;A (~1.6s, inline [id: source] citations &amp; web-vs-AI image provenance), Blog Writer (dynamic Mermaid/SVG vs FLUX selection with CSP sandbox), 16:9 Slide Deck Studio (auto-repaired Mermaid diagrams, swipe navigation &amp; speaker-note TTS), and text-only adaptive Quiz Studio (hints, streak HUD &amp; retry missed). Verified Blog Writer and Slide Deck executing concurrently without crashing.",
+          "Four live studios verified end-to-end on Render (21 live LLM benchmarks, 13/13 API checks passed): grounded Q&amp;A (1.6s in one live test, inline [id: source] citations &amp; web-vs-AI image provenance), Blog Writer (dynamic Mermaid/SVG vs FLUX selection with CSP sandbox), 16:9 Slide Deck Studio (auto-repaired Mermaid diagrams, swipe navigation &amp; speaker-note TTS), and text-only adaptive Quiz Studio (hints, streak HUD &amp; retry missed). Blog Writer and Slide Deck completed concurrently within the 512 MB RAM limit.",
         facts: [
           ["4", "LangGraph studios + SQLite checkpoints"],
           ["21", "live LLM benchmarks · 13/13 API checks"],
-          ["~1.6s", "Grounded Hybrid Q&amp;A · 512 MB RAM"],
+          ["1.6s", "Grounded Q&amp;A (single live test)"],
           [
             "Stack",
             "FastAPI · LangGraph · LangChain · Pydantic · SQLite · Mermaid · Tavily · Cohere · Jina · Piper · Whisper",
@@ -106,7 +106,7 @@
         kicker: "Computer Vision · Classification",
         title: "Sign Language Detection — ASL + ISL",
         problem:
-          "Sign datasets reward memorisation: near-duplicate frames leak between train and test, so headline accuracy is often a lie.",
+          "Sign datasets reward memorisation: near-duplicate frames leak between train and test, which can inflate headline accuracy.",
         flow: [
           "EDA on raw sign frames",
           "Split-leak check",
@@ -140,10 +140,10 @@
         approach:
           "Multiple gradient-boosting candidates — XGBoost, LightGBM, CatBoost and more — were trained on the same CV split and only the best predictor was wired into the deployed API.",
         outcome:
-          "One click gives a city's predicted AQI with personalised health guidance; the whole pipeline runs on a live Render deployment.",
+          "Select a city to view its predicted AQI and category-based health advisory; the Flask prediction app runs on Render.",
         facts: [
           ["470+", "Indian cities scraped"],
-          ["2.3 MSE", "best model across 10+ tested"],
+          ["2.3 MSE", "best reported across 10+ models"],
           ["Live", "aqi-vov2.onrender.com"],
           ["Stack", "Python · Flask · XGBoost · LightGBM · CatBoost"],
         ],
@@ -165,7 +165,7 @@
         approach:
           "Every trial was logged — OOF vs LB gap, training time, verdict — so each version could build on a hill-climbed ensemble instead of guesswork.",
         outcome:
-          "146 tracked submissions across the season; the final meta-ensemble set a personal-best LB score, beating every single-model attempt.",
+          "146 logged submissions across 6 Season 6 episodes; the meta-ensemble achieved my highest recorded validation/LB score among logged runs.",
         facts: [
           ["146", "logged submissions"],
           ["6", "competition episodes tackled"],
@@ -212,11 +212,11 @@
         approach:
           "UTKFace filenames carry their own labels, so dataset assembly was fully automated; two CNNs trained on the shared crop pipeline and exported as portable Keras models.",
         outcome:
-          "A reusable pair of .h5 models plus a combined-prediction notebook — drop any face in, get age 0–116 and gender out.",
+          "A reusable pair of .h5 models plus a combined-prediction notebook — run a cropped face image to estimate age (0–116) and gender.",
         facts: [
           ["20k+", "labelled face crops"],
           ["0–116", "age regression range"],
-          ["2", "deployed .h5 models"],
+          ["2", "saved .h5 models"],
           ["Stack", "Keras · OpenCV · CNN"],
         ],
       },
@@ -245,8 +245,8 @@
         ],
       },
       "cert-kaggle": {
-        kicker: "Kaggle · Notebook Expert",
-        title: "Earning Notebook Expert",
+        kicker: "Kaggle · Notebooks Expert",
+        title: "Earning Notebooks Expert",
         problem:
           "Tiers aren't handed out for posting code — a Notebooks Expert has to keep publishing kernels the community actually upvotes and learns from.",
         flowTitle: "What it took",
@@ -260,12 +260,12 @@
         approach:
           "Every notebook is built as a teachable walkthrough — clear narrative, reproducible cells, visualised results — so vote counts and comments compound rather than spike once.",
         outcome:
-          "Notebook Expert tier — the current rank and medal counts are shown live in the Activity card above.",
+          "Notebooks Expert tier — rank and medal counts are shown as a cached snapshot in the Activity card above.",
         facts: [
-          ["Tier", "Notebook Expert"],
+          ["Tier", "Notebooks Expert"],
           ["Division", "Notebooks"],
           ["Earned", "2024"],
-          ["Stats", "live in Activity ↑"],
+          ["Stats", "cached in Activity ↑"],
         ],
       },
       "cert-kpmg": {
@@ -308,7 +308,7 @@
         approach:
           "Focused on the parts that change how you build — reproducibility, evaluation, and responsible-AI checks — rather than surface-level hype.",
         outcome:
-          "A responsible-AI lens I now apply to every project on this page, from the classifier cards to the deployment pipeline.",
+          "Foundational awareness of reproducibility, evaluation, and responsible-AI considerations carried into later ML projects.",
         facts: [
           ["June", "cohort session"],
           ["Azure ML", "tooling exposure"],
@@ -317,7 +317,7 @@
         ],
       },
       "cert-scaler": {
-        kicker: "Scaler · Certificates",
+        kicker: "Various issuers · Certificates",
         title: "Other Certificates",
         problem:
           "Breadth has to come from somewhere — the fundamentals-to-advanced gaps were filled with structured courses before projects could composite them.",
@@ -330,7 +330,7 @@
           "Assessment &amp; certs",
         ],
         approach:
-          "Coursework chosen for hands-on assignments, not videos — each certificate maps to a capability later reused in a shipped project.",
+          "Coursework focused on hands-on assignments covering fundamentals reused across later projects.",
         outcome:
           "A certificates trail spanning AI · ML · DL · DA; the full set lives in the linked Drive folder.",
         facts: [
@@ -450,24 +450,7 @@
         if (ov.hidden) return;
         if (e.key === "ArrowLeft") this.stepCase(-1);
         if (e.key === "ArrowRight") this.stepCase(1);
-        /* keep Tab inside the dialog so a keyboard user cannot wander into the
-           page behind it */
-        if (e.key === "Tab") {
-          const items = this.$$(
-            "a[href], button:not([disabled]), [tabindex]:not([tabindex='-1'])",
-            ov,
-          ).filter((el) => el.offsetParent !== null);
-          if (!items.length) return;
-          const first = items[0],
-            last = items[items.length - 1];
-          if (e.shiftKey && document.activeElement === first) {
-            e.preventDefault();
-            last.focus();
-          } else if (!e.shiftKey && document.activeElement === last) {
-            e.preventDefault();
-            first.focus();
-          }
-        }
+        this.trapFocus(e, ov);
       });
     },
   });

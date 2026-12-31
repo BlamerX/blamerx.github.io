@@ -2,7 +2,7 @@
 
 **Live site:** https://blamerx.github.io
 
-My portfolio as an AI/ML Engineer focused on Generative AI, Agentic RAG, and Data Science: 9 hand-built projects, Kaggle notebooks, and a competition trail — all in one page, no frameworks, no build step.
+My portfolio focused on Generative AI, Agentic RAG, ML, and Data Science: 9 projects, Kaggle notebooks, and a competition trail — modular plain HTML, CSS, and JS, no frameworks, no build step.
 
 [![Live](https://img.shields.io/badge/live%20site-blamerx.github.io-9a4f0d?style=for-the-badge)](https://blamerx.github.io)
 [![Kaggle](https://img.shields.io/badge/Kaggle-BlamerX-20BEFF?style=for-the-badge&logo=kaggle&logoColor=white)](https://www.kaggle.com/blamerx)
@@ -12,21 +12,21 @@ My portfolio as an AI/ML Engineer focused on Generative AI, Agentic RAG, and Dat
 
 - **Hero** — open-to-work status, live-updating counts (Kaggle figures are static by design — their API needs a token no browser should hold)
 - **About** — how a project actually goes: gather → clean → model → evaluate → ship
-- **Skills** — radar profile; every skill tag is proof-backed with the projects that used it
-- **Activity** — Kaggle profile card, GitHub repo feed and contribution heatmap (live from the GitHub API), language split
-- **Journey** — degree, internship and the Kaggle Notebook Expert tier
+- **Skills** — self-assessed radar profile and 42 tools grouped across four categories
+- **Activity** — Kaggle snapshot card, GitHub repo feed and contribution heatmap, language split, and CodeChef/Codeforces/LeetCode contest ratings
+- **Journey** — degree, internship and the Kaggle Notebooks Expert tier
 - **Projects** — 9 case studies: QueryLab (Hybrid RAG & LangGraph), GAN portraits, Skin Cancer DenseNet121, AQI Flask+XGBoost on Render, Streamlit stock forecaster, BirdCLEF+ 2026, Playground S6 and more — each opens a full deep-dive modal
-- **Recognition** — TCS iON Generative AI Essentials (2026), Kaggle Notebook Expert (peak rank 366, Top 1%), KPMG SDAIC, Microsoft AI Classroom, and further certificates
+- **Recognition** — TCS iON Generative AI Essentials (2026), Kaggle Notebooks Expert (peak rank 366, Top 1%), KPMG Data Analytics Consulting Virtual Internship, Microsoft AI Classroom, and further certificates
 
 ## Under the hood
 
-Plain **HTML + CSS + vanilla JS** (~1,300 lines of script, one stylesheet, zero dependencies, zero build). Progressive enhancement throughout: all content renders with JavaScript disabled; APIs (GitHub only) only ever _enhance_. CSS custom properties for the palette, a prefers-reduced-motion fallback, a print stylesheet, and a hand-drawn identity — sections wear different design "languages" (ledger, notebook doodles, passport stamps, stamp sheet, tab-bar chrome) over one consistent token set.
+Plain **HTML + CSS + vanilla JS** organized into `shared/` and section-specific folders under `sections/` (`html`, `css`, `js` per section), loaded by root `index.html` with no frameworks and no build step. Live data from GitHub, CodeChef, Codeforces, and LeetCode enhances the Activity section; Kaggle figures stay static by design. CSS custom properties power the palette, with a prefers-reduced-motion fallback, a print stylesheet, and distinct visual languages per section over one token set.
 
 ```bash
-# run locally
+# run locally (HTTP server required to load section partials)
 git clone https://github.com/BlamerX/blamerx.github.io
 cd blamerx.github.io
-python -m http.server 8000   # or just open index.html
+python -m http.server 8000
 ```
 
 ## Stats

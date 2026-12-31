@@ -303,7 +303,7 @@
 
 /* left: ruled sheet, red margin line, gutter row notes kept from the ledger hand */
 
-#about .about-text { position:relative; padding:8px 24px 8px 58px; border-right:1px solid var(--border);
+#about .about-text { position:relative; display:flex; flex-direction:column; justify-content:center; padding:14px 24px 14px 58px; border-right:1px solid var(--border);
   background: repeating-linear-gradient(to bottom, transparent 0 30px, color-mix(in srgb, var(--border) 52%, transparent) 30px 31px); }
 
 #about .about-text::before { content:""; position:absolute; left:42px; top:0; bottom:0; width:1.5px; background:color-mix(in srgb, var(--cat-vision) 52%, transparent); }
@@ -312,7 +312,7 @@
 
 #about .about-text > p:last-of-type { margin-bottom:0; }
 
-#about .about-text > p::before { top:10px; font-size:0.6rem; color:var(--muted-2); rotate:-3deg; }
+#about .about-text > p::before { top:10px; font-size:0.64rem; color:var(--muted-2); rotate:-3deg; }
 
 #about .about-text p b { color:var(--text); font-weight:600; padding:1px 3px; border-radius:5px 3px 6px 3px;
   background: linear-gradient(100deg, transparent 1%, color-mix(in srgb, var(--accent-2) 32%, transparent) 5% 95%, transparent 99%);
@@ -342,7 +342,7 @@
 
 #about .about-kicker { margin:0 0 16px; padding:0; border:0; rotate:-1deg; color:var(--text-soft); }
 
-#about .about-kicker::after { content:" ← this, every time"; font-family:var(--serif); font-style:italic; font-weight:400; font-size:0.85rem; letter-spacing:0; text-transform:none; color:var(--muted-2); }
+#about .about-kicker::after { content:" ← typical workflow"; font-family:var(--serif); font-style:italic; font-weight:400; font-size:0.85rem; letter-spacing:0; text-transform:none; color:var(--muted-2); }
 
 #about .flow-step { grid-template-columns:32px 1fr; gap:12px; padding:9px 4px; margin:0; border:0; border-radius:0; }
 

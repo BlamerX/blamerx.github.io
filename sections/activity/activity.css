@@ -507,7 +507,7 @@
 }
 
 .kg-medal-dot.silver {
-  background: linear-gradient(135deg, #d9dde2, #8e959e);
+  background: linear-gradient(135deg, #d9dde2, var(--silver));
 }
 
 .kg-medal-dot.bronze {
