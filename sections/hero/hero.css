@@ -1,0 +1,401 @@
+/* Section styles: hero (base rules, responsive media queries & visual theme overrides in cascade order) */
+
+.hero {
+  padding: 180px 0 100px;
+  position: relative;
+  /* keeps the decorative blob from creating 80px of horizontal scroll */
+  overflow-x: clip;
+}
+
+.hero::before {
+  content: "";
+  position: absolute;
+  top: 40px;
+  right: -80px;
+  width: 420px;
+  height: 420px;
+  background: radial-gradient(circle, var(--accent-soft) 0%, transparent 65%);
+  pointer-events: none;
+  z-index: 0;
+  animation: heroGlow 12s ease-in-out infinite;
+}
+
+.hero::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background: radial-gradient(
+    520px circle at var(--hx, 50%) var(--hy, 35%),
+    var(--accent-glow),
+    transparent 62%
+  );
+  opacity: 0;
+  transition: opacity 0.55s var(--ease);
+}
+
+.hero.glow-on::after {
+  opacity: 1;
+}
+
+.hero .container {
+  position: relative;
+  z-index: 1;
+}
+
+.hero-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  margin: 0 0 24px;
+  padding: 6px 18px 6px 12px;
+  border-radius: 26px;
+  background: color-mix(in srgb, var(--bg-elev) 65%, transparent);
+  -webkit-backdrop-filter: blur(10px) saturate(160%);
+  backdrop-filter: blur(10px) saturate(160%);
+  border: 1px solid var(--border);
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: var(--muted);
+  box-shadow: var(--shadow-sm);
+}
+
+.hero-eyebrow .dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--ok);
+  animation: pulseDot 2.4s var(--ease) infinite;
+}
+
+.hero-name {
+  margin: 0 0 16px;
+  font-weight: 500;
+  font-size: clamp(3rem, 8vw, 5rem);
+  line-height: 1;
+  letter-spacing: -0.04em;
+}
+
+.hero-name em {
+  font-style: normal;
+  background: linear-gradient(120deg, var(--accent) 20%, var(--accent-2) 80%);
+  background-size: 200% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: shimmer 6s ease-in-out infinite;
+}
+
+.hero-typer {
+  margin: 0 0 30px;
+  font-family: var(--mono);
+  font-size: clamp(1rem, 2.2vw, 1.22rem);
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  color: var(--text-soft);
+  min-height: 1.6em;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.typer-prefix {
+  color: var(--muted);
+  margin-right: 8px;
+  font-weight: 400;
+}
+
+.typer-text {
+  color: var(--accent);
+  font-weight: 600;
+}
+
+.typer-cursor {
+  display: inline-block;
+  width: 2px;
+  height: 1.05em;
+  background: var(--accent);
+  margin-left: 3px;
+  vertical-align: middle;
+  animation: blink 1.05s steps(1) infinite;
+  border-radius: 1px;
+}
+
+@keyframes blink {
+  0%,
+  49% {
+    opacity: 1;
+  }
+  50%,
+  100% {
+    opacity: 0;
+  }
+}
+
+.hero-lead {
+  margin: 0 0 42px;
+  /* widened now that the 3D mount is gone — text carries the hero alone */
+  max-width: 760px;
+  font-size: clamp(1.06rem, 0.98rem + 0.4vw, 1.22rem);
+  color: var(--text-soft);
+  line-height: 1.72;
+}
+
+.hero-lead b {
+  font-weight: 550;
+  color: var(--text);
+}
+
+.cta-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+}
+
+.socials {
+  display: flex;
+  gap: 5px;
+  margin-left: 6px;
+}
+
+.social-link {
+  width: 40px;
+  height: 40px;
+  display: grid;
+  place-items: center;
+  border-radius: 10px;
+  color: var(--muted);
+  text-decoration: none;
+  border: 1px solid var(--border);
+  background: var(--bg-elev);
+  transition: all 0.22s var(--ease);
+}
+
+.social-link:hover {
+  color: var(--accent);
+  border-color: var(--accent);
+  background: var(--accent-soft);
+  transform: translateY(-3px);
+  box-shadow: 0 6px 16px var(--accent-glow);
+}
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0;
+  margin-top: 96px;
+  padding-top: 40px;
+  border-top: 1px solid var(--border-soft);
+  background-image: radial-gradient(
+    color-mix(in srgb, var(--text) 4%, transparent) 1px,
+    transparent 1px
+  );
+  background-size: 20px 20px;
+}
+
+.stat {
+  padding: 14px 22px 14px 0;
+  border-right: 1px solid var(--border-soft);
+  border-radius: 10px;
+  transition: all 0.3s var(--ease);
+  cursor: default;
+}
+
+.stat:hover {
+  background: var(--hover-bg);
+  padding-left: 16px;
+  padding-right: 6px;
+}
+
+.stat:last-child {
+  border-right: none;
+}
+
+.stat-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 4px;
+}
+
+.stat-icon {
+  width: 20px;
+  height: 20px;
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  color: var(--accent);
+  opacity: 0.9;
+}
+
+.stat-icon svg {
+  width: 14px;
+  height: 14px;
+}
+
+.stat-kicker {
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--muted-2);
+}
+
+.stat-num {
+  font-size: clamp(1.8rem, 1.5rem + 0.9vw, 2.25rem);
+  font-weight: 500;
+  letter-spacing: -0.03em;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.05;
+  color: var(--text);
+}
+
+.stat-num .unit,
+.stat-num .unit-pre {
+  font-size: 1.1rem;
+  color: var(--accent);
+}
+
+.stat-num .unit { margin-left: 1px; }
+
+.stat-num .unit-pre { margin-right: 1px; }
+
+.stat-bar {
+  height: 3px;
+  border-radius: 2px;
+  background: var(--bg-3);
+  margin: 11px 0 9px;
+  overflow: hidden;
+}
+
+.stat-bar i {
+  display: block;
+  height: 100%;
+  width: 0;
+  border-radius: 2px;
+  background: linear-gradient(90deg, var(--accent), var(--accent-2));
+  transition: width 1.5s var(--ease-out);
+}
+
+.stat-label {
+  font-size: 0.92rem;
+  color: var(--muted);
+  line-height: 1.45;
+}
+
+@media (max-width: 900px) {
+  .stats {
+      grid-template-columns: 1fr 1fr;
+      gap: 0;
+      padding-top: 26px;
+    }
+  .stat {
+      padding: 14px 18px 14px 0;
+    }
+  .stat:nth-child(2) {
+      border-right: none;
+    }
+  .stat:nth-child(3) {
+      border-top: 1px solid var(--border-soft);
+    }
+  .stat:nth-child(4) {
+      border-top: 1px solid var(--border-soft);
+      border-right: none;
+    }
+}
+
+@media (max-width: 800px) {
+  .hero {
+      padding: 126px 0 76px;
+    }
+}
+
+@media (max-width: 520px) {
+  .stats {
+      grid-template-columns: 1fr;
+      padding-top: 20px;
+    }
+  .stat {
+      padding: 14px 0;
+      border-right: none;
+      border-bottom: 1px solid var(--border-soft);
+    }
+  .stat:hover {
+      padding-left: 10px;
+    }
+  .stat:last-child {
+      border-bottom: none;
+    }
+  .stat:nth-child(3),
+    .stat:nth-child(4) {
+      border-top: none;
+    }
+  .cta-row {
+      gap: 8px;
+    }
+  .socials {
+      margin-left: 0;
+      width: 100%;
+      justify-content: center;
+      margin-top: 4px;
+    }
+  .social-link {
+      width: 44px;
+      height: 44px;
+      flex: 0 0 auto;
+    }
+}
+
+@media (max-width: 640px) {
+  .hero {
+      padding: 110px 0 60px;
+    }
+  .stats {
+      margin-top: 64px;
+    }
+}
+
+/* ==========================================================================
+   MERGED SECTION TREATMENTS (review board picks, 2026-09)
+   ========================================================================== */
+
+/* ---- HERO (as reviewed: ONLY the clipped-corner stat tiles) ---- */
+
+/* z-hero-tiles.css — the ONLY hero change per review: raised cut-corner stat
+   tiles with a soft category tint and a clipped top-right corner. Rest of the
+   hero is untouched. Overlay — link after style.css. */
+
+.hero .stat {
+  --t: var(--accent); position: relative;
+  border: 1px solid color-mix(in srgb, var(--t) 28%, var(--border-soft));
+  border-radius: 10px; padding: 16px 18px;
+  background: linear-gradient(160deg, color-mix(in srgb, var(--t) 9%, var(--bg-elev)), var(--bg-elev) 58%);
+  box-shadow: var(--shadow-sm);
+  clip-path: polygon(0 0, calc(100% - 44px) 0, 100% 44px, 100% 100%, 0 100%);
+  transition: transform 0.3s var(--ease-out), box-shadow 0.3s var(--ease-out), background 0.3s var(--ease-out);
+}
+
+.hero .stat:nth-child(2) { --t: var(--kaggle); }
+
+.hero .stat:nth-child(3) { --t: var(--gh); }
+
+.hero .stat:nth-child(4) { --t: var(--cat-web); }
+
+.hero .stat:hover {
+  background: linear-gradient(160deg, color-mix(in srgb, var(--t) 14%, var(--bg-elev)), var(--bg-elev) 58%);
+  transform: translateY(-4px); box-shadow: var(--shadow);
+}
+
+.hero .stat::before { /* hairline along the cut, so the fold reads as an edge */
+  content: ""; position: absolute; top: 0; right: 44px; width: 63px; height: 2px;
+  transform-origin: top left; transform: rotate(45deg); border-radius: 1px;
+  background: color-mix(in srgb, var(--t) 45%, var(--border)); pointer-events: none;
+}
+
+.hero .stat::after { /* folded-under flap: warm paper-back, not white */
+  content: ""; position: absolute; top: 0; right: 0; width: 44px; height: 44px;
+  background: linear-gradient(225deg, color-mix(in srgb, var(--t) 22%, var(--bg-3)), color-mix(in srgb, var(--t) 8%, var(--bg-3)));
+  clip-path: polygon(0 0, 100% 100%, 0 100%); pointer-events: none;
+}

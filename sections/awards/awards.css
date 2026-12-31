@@ -1,0 +1,409 @@
+/* Section styles: awards (base rules, responsive media queries & visual theme overrides in cascade order) */
+
+/* RECOGNITION */
+
+.recognition-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 14px;
+  position: relative;
+}
+
+/* certificate-folder spine threading the four papers */
+
+.recognition-list::before {
+  content: "";
+  position: absolute;
+  left: 21px;
+  top: 14px;
+  bottom: 14px;
+  width: 2px;
+  border-radius: 2px;
+  background: var(--border);
+  z-index: 1;
+}
+
+.recognition-card {
+  z-index: 0;
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  gap: 20px;
+  align-items: center;
+  padding: 20px 22px 20px 44px;
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius-lg);
+  background: radial-gradient(
+      circle at 22px 50%,
+      var(--rec-color, var(--accent)) 0,
+      var(--rec-color, var(--accent)) 3px,
+      var(--bg-elev) 3px,
+      var(--bg-elev) 6.5px,
+      transparent 6.5px
+    )
+    no-repeat,
+    var(--bg-elev);
+  box-shadow: var(--shadow-sm);
+  transition: all 0.3s var(--ease);
+  position: relative;
+}
+
+.recognition-card:nth-child(odd) {
+  transform: rotate(-0.4deg);
+}
+
+.recognition-card:nth-child(even) {
+  transform: rotate(0.5deg);
+}
+
+.recognition-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  background: linear-gradient(
+    135deg,
+    color-mix(in srgb, var(--rec-color, var(--accent)) 6%, transparent),
+    transparent 55%
+  );
+  opacity: 0;
+  transition: opacity 0.3s var(--ease);
+}
+
+/* washi tape holding the "paper" down */
+
+.recognition-card::after {
+  content: "";
+  position: absolute;
+  top: -10px;
+  left: 50%;
+  width: 92px;
+  height: 21px;
+  transform: translateX(-50%) rotate(-1.8deg);
+  background: color-mix(
+    in srgb,
+    var(--rec-color, var(--accent)) 13%,
+    rgba(255, 255, 255, 0.5)
+  );
+  border-left: 1px dashed color-mix(in srgb, var(--text) 9%, transparent);
+  border-right: 1px dashed color-mix(in srgb, var(--text) 9%, transparent);
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+  pointer-events: none;
+}
+
+.recognition-card:hover {
+  border-color: color-mix(
+    in srgb,
+    var(--rec-color, var(--accent)) 35%,
+    var(--border-soft)
+  );
+  transform: translateY(-3px) rotate(0deg);
+  box-shadow: 0 14px 36px
+    color-mix(in srgb, var(--rec-color, var(--accent)) 8%, transparent);
+}
+
+.recognition-card:hover::before {
+  opacity: 1;
+}
+
+.recognition-card > * {
+  position: relative;
+  z-index: 1;
+}
+
+.rec-icon {
+  width: 52px;
+  height: 52px;
+  border-radius: 6px;
+  display: grid;
+  place-items: center;
+  background: var(--rec-color, var(--accent));
+  color: var(--bg-elev);
+  flex-shrink: 0;
+  /* perforated postage-stamp edge: each mask layer punches scallops into a
+     pair of opposite sides, intersected into one shape */
+  mask:
+    radial-gradient(
+        circle at 5px 0,
+        transparent 0,
+        transparent 3.5px,
+        #000 3.6px
+      )
+      0 0/10px 52px repeat-x,
+    radial-gradient(
+        circle at 0 5px,
+        transparent 0,
+        transparent 3.5px,
+        #000 3.6px
+      )
+      0 0/52px 10px repeat-y;
+  mask-composite: intersect;
+  filter: drop-shadow(
+    0 3px 6px
+      color-mix(in srgb, var(--rec-color, var(--accent)) 18%, transparent)
+  );
+  transition: transform 0.35s var(--ease-out);
+}
+
+.recognition-card:hover .rec-icon {
+  transform: perspective(500px) translateZ(30px) scale(1.06) rotate(-4deg);
+}
+
+.rec-icon svg {
+  width: 24px;
+  height: 24px;
+}
+
+/* issuer logo watermark — the ghost-number idiom from the project cards */
+
+.rec-water {
+  position: absolute;
+  right: 12px;
+  bottom: 2px;
+  color: var(--rec-text, var(--rec-color, var(--accent)));
+  opacity: 0.05;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.rec-water svg {
+  width: 64px;
+  height: 64px;
+  display: block;
+}
+
+.rec-body {
+  min-width: 0;
+}
+
+.rec-head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 4px;
+}
+
+.rec-title {
+  margin: 0;
+  font-size: 1.02rem;
+  font-weight: 600;
+  letter-spacing: -0.014em;
+  color: var(--text);
+  transition: color 0.25s var(--ease);
+}
+
+.recognition-card:hover .rec-title {
+  color: var(--rec-text, var(--rec-color, var(--accent)));
+}
+
+.rec-issuer {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 2px 9px;
+  border-radius: 5px;
+  font-size: 0.6rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  background: color-mix(
+    in srgb,
+    var(--rec-color, var(--accent)) 10%,
+    transparent
+  );
+  color: var(--rec-text, var(--rec-color, var(--accent)));
+  border: 1px solid
+    color-mix(in srgb, var(--rec-color, var(--accent)) 22%, transparent);
+}
+
+.rec-sub {
+  font-size: 0.86rem;
+  color: var(--muted);
+  margin: 0 0 10px;
+  line-height: 1.55;
+}
+
+.rec-meta {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex-wrap: wrap;
+  font-size: 0.72rem;
+  color: var(--muted-2);
+  font-variant-numeric: tabular-nums;
+}
+
+.rec-meta-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.rec-meta-item svg {
+  width: 11px;
+  height: 11px;
+  opacity: 0.65;
+}
+
+.rec-action {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.rec-year {
+  font-family: var(--mono);
+  font-size: 0.74rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  color: var(--rec-text, var(--rec-color, var(--accent)));
+  border: 1.5px dashed
+    color-mix(in srgb, var(--rec-color, var(--accent)) 55%, transparent);
+  border-radius: 999px;
+  padding: 3px 12px;
+  transform: rotate(-6deg);
+  font-variant-numeric: tabular-nums;
+  transition: transform 0.3s var(--ease-out);
+  margin-bottom: 6px;
+}
+
+.recognition-card:hover .rec-year {
+  transform: rotate(-6deg) scale(1.08);
+}
+
+/* multi-certificate card carries a label, not a single misleading year */
+
+.rec-year-set {
+  letter-spacing: 0.06em;
+  font-variant-numeric: normal;
+  transform: rotate(-3deg);
+}
+
+.recognition-card:hover .rec-year-set {
+  transform: rotate(-3deg) scale(1.06);
+}
+
+.rec-cert-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 13px;
+  border-radius: 8px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-decoration: none;
+  background: var(--bg);
+  border: 1px solid var(--border-soft);
+  color: var(--text-soft);
+  transition: all 0.22s var(--ease);
+  white-space: nowrap;
+}
+
+.rec-cert-btn:hover {
+  background: var(--rec-color, var(--accent));
+  color: var(--bg-elev);
+  border-color: var(--rec-color, var(--accent));
+  transform: translateY(-2px);
+  box-shadow: 0 8px 18px
+    color-mix(in srgb, var(--rec-color, var(--accent)) 15%, transparent);
+}
+
+.recognition-card[data-rec="tcsion"] {
+  /* TCS iON's own --primary; their blue #2469bc sat within 1.21 luminance of
+     Microsoft's tile, so it did not differentiate. Ink is darkened for text. */
+  --rec-color: #e41165;
+  --rec-text: #a3104a;
+}
+
+/* the official lockup is white-on-transparent: let it sit on the plate full-width */
+
+.recognition-card[data-rec="tcsion"] .rec-icon {
+  width: 58px;
+  height: 40px;
+  border-radius: 4px;
+  /* base mask geometry is fixed to a 52px square — it would slice this plate */
+  -webkit-mask: none;
+  mask: none;
+}
+
+.recognition-card[data-rec="tcsion"] .rec-icon img {
+  width: 46px;
+  height: auto;
+  display: block;
+  /* if tcsion.com ever blocks the hotlink, the alt text still reads as a wordmark */
+  font-family: var(--sans);
+  font-size: 0.62rem;
+  font-weight: 600;
+  color: var(--bg-elev);
+  letter-spacing: 0.02em;
+}
+
+.recognition-card[data-rec="kaggle"] {
+  --rec-color: var(--kaggle);
+  --rec-text: var(--kaggle-text);
+}
+
+.recognition-card[data-rec="kpmg"] {
+  --rec-color: #0a3a82;
+}
+
+.recognition-card[data-rec="scaler"] {
+  --rec-color: #5a35a3;
+}
+
+.recognition-card[data-rec="microsoft"] {
+  --rec-color: #0078d4;
+}
+
+@media (max-width: 800px) {
+  .recognition-card {
+      grid-template-columns: auto 1fr;
+      gap: 16px;
+    }
+  .rec-action {
+      grid-column: 1 / -1;
+      flex-direction: row;
+      justify-content: space-between;
+      align-items: center;
+      padding-top: 10px;
+      border-top: 1px solid var(--border-soft);
+    }
+}
+
+@media (max-width: 520px) {
+  .recognition-card {
+      padding: 18px 18px 18px 44px;
+    }
+  .rec-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 6px;
+      mask:
+        radial-gradient(
+            circle at 5px 0,
+            transparent 0,
+            transparent 3.5px,
+            #000 3.6px
+          )
+          0 0/10px 44px repeat-x,
+        radial-gradient(
+            circle at 0 5px,
+            transparent 0,
+            transparent 3.5px,
+            #000 3.6px
+          )
+          0 0/44px 10px repeat-y;
+    }
+  .rec-icon svg {
+      width: 20px;
+      height: 20px;
+    }
+  .rec-title {
+      font-size: 0.95rem;
+    }
+}

@@ -1,0 +1,584 @@
+/* Shared design tokens, reset, typography, layout, animations & cross-section base rules */
+
+:root {
+  --mono: "JetBrains Mono", monospace; --serif: "Fraunces", Georgia, serif; --sans: "Inter", system-ui, sans-serif;
+  --bg: #efece4;
+  --bg-2: #f7f5ef;
+  --bg-3: #e6e2d6;
+  --bg-elev: #f5f2ea;
+  --text: #1a1815;
+  --text-soft: #423d36;
+  --muted: #5f584f;
+  --muted-2: #6b645a;
+  --border: #ddd7c8;
+  --border-soft: #e8e3d6;
+  --accent: #9a4f0d;
+  --accent-2: #c76a1c;
+  --accent-soft: rgba(154, 79, 13, 0.07);
+  --accent-glow: rgba(154, 79, 13, 0.07);
+  --hover-bg: #f0e9db;
+  --hover-border: #c9bda3;
+  --cat-ml: #7c3aed;
+  --cat-ml-soft: rgba(124, 58, 237, 0.09);
+  --cat-vision: #db2777;
+  --cat-vision-soft: rgba(219, 39, 119, 0.09);
+  --cat-web: #0d9488;
+  --cat-web-soft: rgba(13, 148, 136, 0.09);
+  --cat-nlp: #0369a1;
+  --cat-nlp-soft: rgba(3, 105, 161, 0.09);
+  --cat-genai: #3730a3;
+  --cat-genai-soft: rgba(55, 48, 163, 0.08);
+  --kaggle: #20beff;
+  /* #20beff is only 1.8:1 as text, so anything written in the Kaggle blue uses
+     this darkened same-hue value while fills, dots and rings keep --kaggle */
+  --kaggle-text: #0a6a98;
+  --kaggle-soft: rgba(32, 190, 255, 0.09);
+  --gh: #24292e;
+  --gh-soft: rgba(36, 41, 46, 0.07);
+  --ok: #16a34a;
+  --ok-soft: rgba(22, 163, 74, 0.1);
+  --silver: #8e959e;
+  --bronze: #b07244;
+  --radius: 12px;
+  --radius-lg: 16px;
+  --shadow-sm:
+    0 1px 2px rgba(26, 24, 21, 0.03), 0 2px 8px rgba(26, 24, 21, 0.04);
+  --shadow:
+    0 2px 4px rgba(26, 24, 21, 0.04), 0 12px 32px rgba(26, 24, 21, 0.07);
+  --shadow-lg: 0 20px 56px rgba(26, 24, 21, 0.1);
+  --ease: cubic-bezier(0.22, 0.61, 0.36, 1);
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  font-family:
+    "Inter",
+    system-ui,
+    -apple-system,
+    "Segoe UI",
+    Roboto,
+    sans-serif;
+  background:
+    radial-gradient(1100px 700px at 88% -6%, var(--accent-soft), transparent 60%),
+    radial-gradient(900px 620px at -8% 34%, var(--bg-3), transparent 55%),
+    linear-gradient(180deg, var(--bg-2) 0%, var(--bg) 42%);
+  background-attachment: fixed;
+  color: var(--text);
+  line-height: 1.65;
+  /* fluid base scale: roomier on large screens, never below readable 16.5px */
+  font-size: clamp(16.5px, 15.1px + 0.52vw, 18.5px);
+  font-optical-sizing: auto;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: clip;
+}
+
+h1, h2, h3, h4 {
+  text-wrap: balance;
+}
+
+p {
+  text-wrap: pretty;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+  opacity: 0.4;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.35'/%3E%3C/svg%3E");
+  /* tile at native size so the grain reads fine instead of stretched */
+  background-size: 200px 200px;
+  mix-blend-mode: multiply;
+}
+
+body > * {
+  position: relative;
+  z-index: 2;
+}
+
+/* Inline SVG Sprite - define once, use everywhere */
+
+.sprite {
+  position: absolute;
+  width: 0;
+  height: 0;
+  visibility: hidden;
+}
+
+.icon {
+  display: block;
+  width: 1em;
+  height: 1em;
+  stroke: currentColor;
+  fill: none;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.icon use { fill: currentColor; }
+
+a {
+  color: inherit;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+/* SVG Reset */
+
+svg { max-width: 100%; height: auto; }
+
+/* Shared serif display face */
+
+.brand, .brand-mark, .hero-name, .section-title, .profile-title,
+.stat-num, .mile-year, .rec-year, .pc-metric-val, .kg-donut-val, .kg-medal b,
+.legend-item .legend-value, .radar-axis-value, .pc-num {
+  font-family: var(--serif);
+}
+
+::selection {
+  background: var(--accent);
+  color: var(--bg-elev);
+}
+
+a:focus-visible,
+button:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bg);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--border);
+  border-radius: 10px;
+  border: 2px solid var(--bg);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--muted-2);
+}
+
+.container {
+  width: 100%;
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0 clamp(20px, 4vw, 40px);
+}
+
+/* paper grain over the warm palette — fixed, non-interactive */
+
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 40;
+  opacity: 0.05;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)' opacity='0.55'/%3E%3C/svg%3E");
+}
+
+@keyframes heroGlow {
+  0%,
+  100% {
+    transform: translate(0, 0) scale(1);
+    opacity: 0.9;
+  }
+  50% {
+    transform: translate(-30px, 20px) scale(1.06);
+    opacity: 0.65;
+  }
+}
+
+@keyframes pulseDot {
+  0%,
+  100% {
+    box-shadow: 0 0 0 0 var(--ok-soft);
+  }
+  70% {
+    box-shadow: 0 0 0 8px transparent;
+  }
+}
+
+@keyframes shimmer {
+  0%,
+  100% {
+    background-position: 0% 0;
+  }
+  50% {
+    background-position: 100% 0;
+  }
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 11px 20px;
+  border-radius: 10px;
+  font-size: 0.885rem;
+  font-weight: 500;
+  text-decoration: none;
+  border: 1px solid transparent;
+  cursor: pointer;
+  font-family: inherit;
+  transition: all 0.22s var(--ease);
+  white-space: nowrap;
+  position: relative;
+  overflow: hidden;
+}
+
+.btn::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(
+    105deg,
+    transparent 40%,
+    var(--accent-glow) 50%,
+    transparent 60%
+  );
+  transform: translateX(-100%);
+  transition: transform 0.5s var(--ease);
+}
+
+.btn:hover::after {
+  transform: translateX(100%);
+}
+
+.btn:active {
+  transform: scale(0.98);
+}
+
+.btn-primary {
+  background: var(--text);
+  color: var(--bg-elev);
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.08);
+}
+
+.btn-primary:hover {
+  background: var(--accent);
+  transform: translateY(-2px);
+  box-shadow: 0 6px 12px var(--accent-glow);
+}
+
+.btn-ghost {
+  border-color: var(--border);
+  color: var(--text);
+  background: var(--bg-elev);
+}
+
+.btn-ghost:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+  background: var(--accent-soft);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 9px var(--accent-glow);
+}
+
+.reveal.in .stat-bar i,
+  .skills-radar-wrap.in .radar-dot,
+  .project-card.in .pc-metric-bar i,
+  .kaggle-card.in .kg-tier-bar i,
+  .radar-data.in,
+  .radar-dot.in {
+  width: var(--w, 0);
+  opacity: 1;
+}
+
+.section {
+  padding: 120px 0;
+  border-top: 1px solid var(--border-soft);
+  scroll-margin-top: 80px;
+  position: relative;
+}
+
+.section-head {
+  margin-bottom: 60px;
+}
+
+.section-label {
+  margin: 0 0 16px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--accent);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.section-label::before {
+  content: "";
+  width: 22px;
+  height: 2px;
+  background: var(--accent);
+  transition: width 0.7s var(--ease-out) 0.15s;
+}
+
+.reveal:not(.in) .section-label::before {
+  width: 0;
+}
+
+.section-title {
+  margin: 0;
+  font-weight: 500;
+  font-size: clamp(1.85rem, 4.2vw, 2.4rem);
+  letter-spacing: -0.032em;
+  line-height: 1.15;
+  text-wrap: balance;
+}
+
+.section-title::after {
+  content: "";
+  display: block;
+  width: 56px;
+  margin-top: 12px;
+  height: 1px;
+  background: var(--bg-2);
+  box-shadow: 0 1px 0 var(--border);
+}
+
+.section-sub {
+  margin: 12px 0 0;
+  max-width: 56ch;
+  font-size: 0.94rem;
+  line-height: 1.6;
+  color: var(--muted);
+}
+
+@keyframes tagIn {
+  from {
+    opacity: 0;
+    transform: translateY(8px) scale(0.92);
+  }
+}
+
+/* one reusable node, pinned to the viewport so the scrolling container cannot
+   clip it; content is written by initContrib's hover handler */
+
+/* Two places only: the contribution cells and the repo rows. Cream chip with
+   the page's own hairline and mono micro-caps rather than a dark dashboard box.
+   left/top are computed in JS from the anchor rect, so flipping needs no
+   transform swap. */
+
+.tip-box {
+  position: fixed;
+  z-index: 260;
+  padding: 4px 8px;
+  border-radius: 6px;
+  border: 1px solid var(--border);
+  background: var(--bg-elev);
+  color: var(--muted);
+  font-family: var(--mono);
+  font-size: 0.62rem;
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+  pointer-events: none;
+  opacity: 0;
+  transform: translateY(4px);
+  transition: opacity 0.16s var(--ease-out), transform 0.16s var(--ease-out);
+  box-shadow: var(--shadow-sm);
+}
+
+.tip-box.on {
+  opacity: 1;
+  transform: none;
+}
+
+@keyframes contribIn {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+}
+
+@keyframes dataFlash {
+  0% {
+    background: var(--accent-soft);
+    box-shadow: 0 0 0 3px var(--accent-soft);
+  }
+  100% {
+    background: transparent;
+    box-shadow: 0 0 0 0 transparent;
+  }
+}
+
+.flash {
+  animation: dataFlash 0.9s var(--ease-out);
+  border-radius: 4px;
+  padding: 0 3px;
+  margin: 0 -3px;
+}
+
+@keyframes iconDraw {
+  from {
+    stroke-dashoffset: 100;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+.pc-link svg,
+.profile-link svg,
+.rec-cert-btn svg {
+  width: 11px;
+  height: 11px;
+  flex-shrink: 0;
+  transition: transform 0.2s var(--ease);
+}
+
+.pc-link:hover svg,
+.profile-link:hover svg,
+.rec-cert-btn:hover svg {
+  transform: translate(2px, -2px);
+}
+
+#p-gan { --cat-color: #7c62c1; }
+
+#p-skin { --cat-color: #c65384; }
+
+#p-stock { --cat-color: #279070; }
+
+#p-querylab { --cat-color: #3730a3; }
+
+#p-sign { --cat-color: #3395b8; }
+
+#p-aqi { --cat-color: #4f9e57; }
+
+#p-playground { --cat-color: #b8862a; }
+
+#p-birdclef { --cat-color: #7d9433; }
+
+#p-age { --cat-color: #a855ad; }
+
+.reveal {
+  opacity: 0;
+  transform: translateY(16px);
+  transition:
+    opacity 0.8s var(--ease-out),
+    transform 0.8s var(--ease-out);
+  transition-delay: var(--delay, 0s);
+}
+
+.reveal.in {
+  opacity: 1;
+  transform: none;
+}
+
+.reveal.delay-1 { --delay: 0.05s; }
+
+.reveal.delay-2 { --delay: 0.08s; }
+
+.reveal.delay-3 { --delay: 0.12s; }
+
+.reveal.delay-4 { --delay: 0.16s; }
+
+.reveal.delay-5 { --delay: 0.2s; }
+
+.reveal.delay-6 { --delay: 0.24s; }
+
+.reveal.delay-7 { --delay: 0.28s; }
+
+.reveal.delay-8 { --delay: 0.32s; }
+
+.reveal.delay-9 { --delay: 0.35s; }
+
+.reveal.delay-10 { --delay: 0.4s; }
+
+@keyframes case-in {
+  from { opacity: 0; transform: translateY(14px) scale(0.985); }
+  to { opacity: 1; transform: none; }
+}
+
+@keyframes stepPop {
+  from {
+    transform: scale(0.3);
+    opacity: 0;
+  }
+}
+
+@media (max-width: 800px) {
+  .section {
+      padding: 76px 0;
+    }
+}
+
+@media (max-width: 520px) {
+  .container {
+      padding: 0 22px;
+    }
+  .btn {
+      flex: 1 1 auto;
+      justify-content: center;
+    }
+}
+
+@media (max-width: 640px) {
+  .section {
+      padding: 64px 0;
+    }
+  .section-head {
+      margin-bottom: 40px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+      scroll-behavior: auto;
+    }
+  *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  .reveal {
+      opacity: 1;
+      transform: none;
+    }
+  .stat.reveal.in .stat-bar i,
+    .skills-radar-wrap.in .legend-bar i,
+    .project-card.in .pc-metric-bar i,
+    .kaggle-card.in .kg-tier-bar i {
+      width: var(--w, 0);
+    }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes acStampSettle { from { transform: rotate(-8deg) scale(1.25); opacity: 0; } }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes deckShift { from { box-shadow: 0 1px 0 var(--border), 3px 4px 0 color-mix(in srgb, var(--cat-color) 12%, transparent), var(--shadow-sm); } }
+}
+
+/* ---- END CONTEST RATINGS SCOPE CARD ---- */

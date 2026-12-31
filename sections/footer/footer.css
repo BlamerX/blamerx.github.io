@@ -1,0 +1,46 @@
+/* Section styles: footer (base rules, responsive media queries & visual theme overrides in cascade order) */
+
+.site-footer {
+  padding: 28px 0;
+  border-top: 1px solid var(--border-soft);
+  background: var(--bg-2);
+}
+
+.footer-inner {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  padding-right: 64px;
+  flex-wrap: wrap;
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+
+.footer-inner a {
+  color: var(--muted);
+  text-decoration: none;
+  transition: color 0.2s var(--ease);
+}
+
+.footer-inner a:hover {
+  color: var(--accent);
+}
+
+.footer-right {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--mono);
+  font-size: 0.7rem;
+  color: var(--muted-2);
+}
+
+.footer-right svg {
+  color: var(--muted-2);
+}
+
+.footer-right b {
+  color: var(--text-soft);
+  font-weight: 500;
+}

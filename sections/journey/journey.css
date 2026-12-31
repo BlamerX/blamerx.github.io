@@ -1,0 +1,531 @@
+/* Section styles: journey (base rules, responsive media queries & visual theme overrides in cascade order) */
+
+.journey {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  position: relative;
+}
+
+.journey::before {
+  content: "";
+  position: absolute;
+  left: 112px;
+  top: 20px;
+  bottom: 20px;
+  width: 2px;
+  border-radius: 2px;
+  background: var(--border);
+}
+
+/* the accent spine draws itself as far as the reader has scrolled */
+
+.journey::after {
+  content: "";
+  position: absolute;
+  left: 112px;
+  top: 20px;
+  width: 2px;
+  border-radius: 2px;
+  height: calc((100% - 40px) * var(--sp, 0));
+  background: linear-gradient(180deg, var(--accent), var(--accent-2));
+  pointer-events: none;
+}
+
+.milestone {
+  display: grid;
+  grid-template-columns: 90px 44px 1fr;
+  gap: 0;
+  padding: 0;
+  position: relative;
+  margin-bottom: 12px;
+}
+
+.milestone:last-child {
+  margin-bottom: 0;
+}
+
+.mile-year {
+  text-align: right;
+  font-size: 1.02rem;
+  font-weight: 500;
+  color: var(--muted-2);
+  padding-top: 20px;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.012em;
+  transition: color 0.3s var(--ease);
+}
+
+.milestone:hover .mile-year {
+  color: var(--accent);
+}
+
+.mile-rail {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  padding-top: 24px;
+}
+
+.mile-dot {
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  background: var(--bg);
+  border: 2px solid var(--muted-2);
+  position: relative;
+  z-index: 1;
+  flex-shrink: 0;
+  transition: all 0.4s var(--ease-out);
+}
+
+.mile-dot.past {
+  background: var(--accent);
+  border-color: var(--accent);
+}
+
+.milestone:hover .mile-dot {
+  transform: scale(1.5);
+  background: var(--accent);
+  border-color: var(--accent);
+  box-shadow: 0 0 0 6px var(--accent-soft);
+}
+
+.milestone.is-key .mile-dot {
+  border-color: var(--accent);
+  border-width: 2.5px;
+  width: 13px;
+  height: 13px;
+}
+
+.milestone.is-latest .mile-dot {
+  background: var(--accent);
+  border-color: var(--accent);
+  animation: pulseDot 2.4s var(--ease) infinite;
+}
+
+.mile-card {
+  padding: 18px 22px;
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius);
+  background: var(--bg-elev);
+  transition: all 0.32s var(--ease);
+  position: relative;
+  overflow: hidden;
+  box-shadow: var(--shadow-sm);
+}
+
+.mile-card::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 3px;
+  background: linear-gradient(180deg, var(--accent), var(--accent-2));
+  transform: scaleY(0);
+  transform-origin: top;
+  transition: transform 0.4s var(--ease-out);
+}
+
+.milestone:hover .mile-card {
+  border-color: var(--hover-border);
+  background: var(--hover-bg);
+  transform: translateX(5px);
+  box-shadow: var(--shadow);
+}
+
+.milestone:hover .mile-card::before {
+  transform: scaleY(1);
+}
+
+.mile-earlier {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 22px 0 14px;
+  font-family: var(--mono);
+  font-size: 0.64rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--muted-2);
+}
+
+.mile-earlier button {
+  background: none;
+  border: 0;
+  padding: 0;
+  font: inherit;
+  color: inherit;
+  letter-spacing: inherit;
+  text-transform: inherit;
+  cursor: pointer;
+}
+
+.mile-earlier button:hover {
+  color: var(--accent);
+}
+
+.mile-earlier::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: var(--border-soft);
+}
+
+.early-caret::before {
+  content: "\25B8";
+  display: inline-block;
+  transition: transform 0.3s var(--ease-out);
+}
+
+.mile-earlier button[aria-expanded="true"] .early-caret::before {
+  transform: rotate(90deg);
+}
+
+.milestone.is-early {
+  display: none;
+  margin-bottom: 6px;
+}
+
+.journey.show-early .milestone.is-early {
+  display: grid;
+}
+
+.milestone.is-early .mile-year,
+.milestone.is-early .mile-dot,
+.milestone.is-early .mile-card {
+  opacity: 0.65;
+}
+
+.milestone.is-early:hover .mile-year,
+.milestone.is-early:hover .mile-dot,
+.milestone.is-early:hover .mile-card {
+  opacity: 0.95;
+}
+
+.milestone.is-early .mile-card {
+  background: transparent;
+  box-shadow: none;
+  padding: 13px 18px;
+}
+
+.mile-head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 5px;
+}
+
+.mile-title {
+  font-size: 1rem;
+  font-weight: 550;
+  letter-spacing: -0.014em;
+  margin: 0;
+  transition: color 0.25s var(--ease);
+}
+
+.milestone:hover .mile-title {
+  color: var(--accent);
+}
+
+.mile-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 0.62rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  padding: 3px 9px;
+  border-radius: 5px;
+  background: var(--accent-soft);
+  color: var(--accent);
+  border: 1px solid transparent;
+  transition: all 0.25s var(--ease);
+}
+
+.milestone:hover .mile-badge {
+  background: var(--accent);
+  color: var(--bg-elev);
+  border-color: var(--accent);
+}
+
+.mile-badge svg {
+  width: 10px;
+  height: 10px;
+  flex-shrink: 0;
+}
+
+.mile-sub {
+  font-size: 0.86rem;
+  color: var(--muted);
+  margin: 0;
+  line-height: 1.6;
+}
+
+.mile-sub b {
+  color: var(--text-soft);
+  font-weight: 500;
+}
+
+.mile-out {
+  margin: 11px 0 0;
+  padding-top: 10px;
+  border-top: 1px dashed var(--border-soft);
+  font-family: var(--mono);
+  font-size: 0.7rem;
+  line-height: 1.65;
+  color: var(--text-soft);
+}
+
+.mile-out b {
+  color: var(--accent);
+  font-weight: 600;
+}
+
+.mile-metrics {
+  display: flex;
+  gap: 7px;
+  flex-wrap: wrap;
+  margin-top: 11px;
+}
+
+.mile-metric {
+  font-size: 0.73rem;
+  color: var(--muted);
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 3px 10px;
+  border-radius: 6px;
+  background: var(--bg-3);
+  border: 1px solid transparent;
+  transition: all 0.25s var(--ease);
+}
+
+.milestone:hover .mile-metric {
+  background: var(--bg-elev);
+  border-color: var(--border-soft);
+  color: var(--text-soft);
+}
+
+.mile-metric b {
+  color: var(--text);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.mile-metric::before {
+  content: "";
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: var(--accent);
+  opacity: 0.8;
+  flex-shrink: 0;
+}
+
+@media (max-width: 800px) {
+  .journey::before,
+    .journey::after {
+      left: 80px;
+    }
+  .milestone {
+      grid-template-columns: 66px 34px 1fr;
+      margin-bottom: 12px;
+    }
+  .mile-year {
+      font-size: 0.95rem;
+      padding-top: 19px;
+    }
+  .mile-card {
+      padding: 16px 18px;
+    }
+}
+
+@media (max-width: 560px) {
+  .journey::before,
+    .journey::after {
+      left: 16px;
+    }
+  .milestone {
+      grid-template-columns: 1fr;
+      padding-left: 44px;
+      position: relative;
+      margin-bottom: 16px;
+    }
+  .mile-year {
+      text-align: left;
+      padding-top: 0;
+      padding-bottom: 6px;
+      font-size: 0.83rem;
+      color: var(--accent);
+    }
+  .mile-rail {
+      position: absolute;
+      left: 0;
+      top: 2px;
+      padding-top: 0;
+      width: 34px;
+      justify-content: center;
+    }
+  .mile-dot {
+      margin-top: 7px;
+    }
+  .mile-card {
+      padding: 16px 18px;
+    }
+  .mile-title {
+      font-size: 0.95rem;
+    }
+}
+
+@media (max-width: 640px) {
+  .milestone {
+      margin-bottom: 14px;
+    }
+}
+
+/* ---- JOURNEY — contact-sheet frames + git-history nodes/hover with curved branch-out ---- */
+
+/* Contact sheet supplies the CARD design (frames, grain, vignette, burned
+   FRAME numbers, grease-pencil key shots); git history supplies the commit
+   nodes, HOVER (slide, solidify border, accent spine) and the curved
+   branch-out elbow. Sprocket gutters and the dashed rail stripe were removed
+   on review — the section now shares the page background and starts from a
+   slight left padding. Scoped to #journey. */
+
+#journey { overflow: hidden; }
+
+#journey .container { position: relative; z-index: 1; }
+
+#journey .journey { counter-reset: frame; padding-left: 14px; }
+
+#journey .milestone { counter-increment: frame; }
+
+/* ===== rail stripes removed per review — no edge gutters, no dotted line ===== */
+
+#journey::before, #journey::after { content: none; }
+
+#journey .journey::before, #journey .journey::after { display: none; }
+
+/* ===== commit nodes (git) ===== */
+
+#journey .mile-rail { padding-top: 25px; }
+
+#journey .mile-dot { width: 11px; height: 11px; background: var(--bg); border: 2px solid var(--text); box-shadow: none; transition: all 0.3s var(--ease-out); }
+
+#journey .mile-dot.past, #journey .milestone:hover .mile-dot { background: var(--text); border-color: var(--text); transform: none; box-shadow: 0 0 0 4px color-mix(in srgb, var(--text) 8%, transparent); }
+
+#journey .milestone.is-latest .mile-dot { background: var(--accent); border-color: var(--accent); animation: headPulse 2.4s var(--ease) infinite; }
+
+#journey .milestone.is-latest .mile-dot::after { content: "HEAD"; position: absolute; left: 16px; top: 50%; transform: translateY(-50%); font-family: var(--mono); font-size: 0.52rem; font-weight: 500; letter-spacing: 0.08em; color: var(--accent); background: var(--bg-elev); border: 1px solid color-mix(in srgb, var(--accent) 45%, transparent); border-radius: 99px; padding: 0 5px; white-space: nowrap; }
+
+#journey .milestone.is-key .mile-dot { width: 13px; height: 13px; background: var(--cat-web); border-color: var(--cat-web); }
+
+#journey .milestone.is-key .mile-dot::before { content: "\2731"; position: absolute; inset: 0; display: grid; place-items: center; font-size: 0.55rem; line-height: 1; color: var(--bg-elev); }
+
+#journey .milestone.is-key:hover .mile-dot { background: var(--cat-web); border-color: var(--cat-web); }
+
+/* ===== curved branch-out elbow: rail -> frame (git, hosted on the rail so the
+   frame's ::before stays free for the grease-pencil tab) ===== */
+
+#journey .mile-rail { position: relative; }
+
+#journey .mile-rail::after {
+  content: ""; position: absolute; left: calc(50% + 8px); top: 36px; width: 16px; height: 16px;
+  border-left: 2px solid var(--border); border-bottom: 2px solid var(--border);
+  border-radius: 0 0 0 14px; transition: border-color 0.3s var(--ease);
+}
+
+#journey .milestone:hover .mile-rail::after { border-color: var(--accent); }
+
+#journey .milestone.is-early .mile-rail::after { border-color: var(--muted); opacity: 0.7; }
+
+/* ===== the frame (contact sheet): ink hairline, vignette + grain ===== */
+
+#journey .mile-card {
+  border-radius: 2px; border: 1px solid color-mix(in srgb, var(--text) 70%, transparent); border-style: solid; overflow: visible;
+  background:
+    repeating-linear-gradient(45deg, color-mix(in srgb, var(--text) 1.6%, transparent) 0 2px, transparent 2px 4px),
+    linear-gradient(155deg, color-mix(in srgb, var(--bg-3) 55%, var(--bg-elev)) 0%, var(--bg-elev) 52%);
+  box-shadow: inset 0 0 26px color-mix(in srgb, var(--text) 11%, transparent), var(--shadow-sm);
+}
+
+/* burned-in FRAME number in the year column (contact sheet) */
+
+#journey .mile-year { padding-top: 17px; font-size: 1.12rem; color: var(--text-soft); }
+
+#journey .mile-year::before { content: "FRAME " counter(frame, decimal-leading-zero); display: block; font-family: var(--mono); font-size: 0.52rem; font-weight: 500; letter-spacing: 0.16em; color: var(--muted-2); margin-bottom: 2px; }
+
+/* tag pill badge (git) */
+
+#journey .mile-badge { border-radius: 99px; background: transparent; border: 1px solid color-mix(in srgb, var(--accent) 40%, transparent); color: var(--accent); font-family: var(--mono); font-size: 0.58rem; font-weight: 500; letter-spacing: 0.02em; text-transform: none; }
+
+#journey .mile-badge::before { content: "\2387"; font-size: 0.72rem; line-height: 1; }
+
+#journey .milestone:hover .mile-badge { background: var(--accent); color: var(--bg-elev); border-color: var(--accent); }
+
+/* diff-stat metrics (git) */
+
+#journey .mile-metrics { gap: 4px 18px; }
+
+#journey .mile-metric { background: none; border: 0; padding: 0 2px; font-family: var(--mono); font-size: 0.68rem; color: var(--muted); }
+
+#journey .mile-metric::before { content: "+"; width: auto; height: auto; border-radius: 0; background: none; color: var(--ok); font-weight: 700; opacity: 1; }
+
+#journey .milestone:hover .mile-metric { background: none; border-color: transparent; color: var(--text-soft); }
+
+/* outcome rule (contact sheet's plain hairline — no metro strip) */
+
+#journey .mile-out { border-top-style: solid; border-top-color: color-mix(in srgb, var(--text) 18%, transparent); }
+
+#journey .mile-out b { color: var(--accent); }
+
+/* ===== hover (git): slide off the line, border solidifies, accent spine ===== */
+
+#journey .milestone:hover .mile-card { transform: translateX(5px); border-color: color-mix(in srgb, var(--accent) 45%, transparent); }
+
+#journey .milestone:hover .mile-card::after { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 3px; border-radius: 3px 0 0 3px; background: var(--accent); }
+
+/* grease-pencil tab on key shots (contact sheet) */
+
+#journey .milestone.is-key .mile-card::before { content: ""; position: absolute; left: 18px; right: auto; top: 0; bottom: auto; width: 38px; height: 11px; transform: none; background: linear-gradient(180deg, var(--cat-vision), color-mix(in srgb, var(--cat-vision) 70%, var(--text))); border-radius: 0 0 3px 0; box-shadow: 1px 2px 3px rgba(26, 24, 21, 0.25); }
+
+/* ===== collapse-history row (git) ===== */
+
+#journey .mile-earlier { margin-top: 10px; padding-top: 16px; border-top: 1px dashed var(--border); }
+
+#journey .mile-earlier::after { background: repeating-linear-gradient(90deg, var(--border) 0 4px, transparent 4px 8px); }
+
+#journey #earlyToggle { color: var(--muted-2); }
+
+#journey .early-caret::before { content: "\25BE"; transition: transform 0.3s var(--ease-out); }
+
+#journey .mile-earlier button:hover { color: var(--accent); }
+
+#journey .mile-earlier button[aria-expanded="true"] .early-caret::before { content: "\25B4"; transform: none; }
+
+/* older history: dashed outtake frames, greyed commits */
+
+#journey .journey.show-early .milestone.is-early .mile-dot { border-color: var(--muted); background: var(--bg-elev); }
+
+#journey .milestone.is-early .mile-card { border-style: dashed; border-color: var(--muted-2); filter: saturate(0.7); }
+
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes headPulse {
+      0%, 100% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--accent) 32%, transparent); }
+      60% { box-shadow: 0 0 0 7px transparent; }
+    }
+}
+
+@media (max-width: 800px) {
+  #journey .journey { padding-left: 4px; }
+  #journey .mile-rail::after { display: none; }
+}
+
+@media (max-width: 560px) {
+  #journey .mile-year::before { content: "FR " counter(frame, decimal-leading-zero); }
+}

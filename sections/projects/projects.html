@@ -1,0 +1,516 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><meta charset="UTF-8"><title>Section: projects</title></head>
+<body>
+        <section class="section" id="projects">
+            <div class="container">
+                <div class="section-head reveal">
+                    <p class="section-label">Projects</p>
+                    <h2 class="section-title">Things I've built.</h2>
+                    <p class="section-sub">Nine builds across Gen-AI, computer vision, NLP, generative and tabular ML —
+                        3 running as live apps and 6 with public Kaggle notebooks.</p>
+                </div>
+                <div class="proj-filter reveal">
+                    <button class="filter-btn active" type="button" data-filter="all">All <span class="count">9</span></button>
+                    <button class="filter-btn" type="button" data-filter="genai">Gen-AI <span class="count">1</span></button>
+                    <button class="filter-btn" type="button" data-filter="ml">ML / DL <span class="count">8</span></button>
+                    <button class="filter-btn" type="button" data-filter="vision">Vision <span class="count">4</span></button>
+                    <button class="filter-btn" type="button" data-filter="web">Web / Apps <span class="count">3</span></button>
+                    <button class="filter-btn" type="button" data-filter="nlp">NLP <span class="count">1</span></button>
+                </div>
+
+                <div class="proj-grid">
+
+                    <article id="p-querylab" class="project-card reveal" data-cat="genai"
+                        data-category="genai ml web nlp">
+                        <div class="pc-band">
+                            <div class="pc-band-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"
+                                    stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                    stroke-linejoin="round">
+                                    <circle cx="11" cy="11" r="7" />
+                                    <path d="m20 20-3.5-3.5" />
+                                    <path d="M8 11h6M11 8v6" />
+                                </svg></div>
+                            <div class="pc-band-title">
+                                <h3>QueryLab — Hybrid RAG Workspace</h3>
+                                <span class="pc-cat">Gen-AI · Agentic Web App</span>
+                            </div>
+                            <span class="pc-live-badge"><span class="live-dot"></span>Live</span>
+                        </div>
+                        <div class="pc-body">
+                            <p>Render-free (512 MB RAM) Hybrid RAG platform combining parallel BM25 + SQLite dense
+                                vectors, RRF fusion and Cohere/Jina reranking — with 4 stateful LangGraph studios for
+                                Q&amp;A, blog writing, 16:9 slide decks, adaptive quizzes and voice TTS/STT.</p>
+                            <div class="pc-metric">
+                                <span class="pc-metric-label">Studios</span>
+                                <div class="pc-metric-bar"><i style="--w:88%"></i></div>
+                                <span class="pc-metric-val">4 live</span>
+                            </div>
+                            <div class="tech">
+                                <span>Python</span><span>FastAPI</span><span>LangGraph</span><span>SQLite</span><span>Gemini</span><span>Mermaid</span>
+                            </div>
+                            <div class="pc-foot">
+                                <span class="pc-num">01</span>
+                                <div class="pc-links">
+                                    <a class="pc-link" href="https://github.com/BlamerX/Chatbot" target="_blank"
+                                        rel="noopener">
+                                        <svg width="12" height="12" aria-hidden="true">
+                                            <use href="#icon-github" />
+                                        </svg>GitHub
+                                    </a>
+                                    <a class="pc-link is-live" href="https://querylab-hybrid-rag.onrender.com/"
+                                        target="_blank" rel="noopener">
+                                        <span class="dot"></span> Live demo <svg width="12" height="12"
+                                            aria-hidden="true">
+                                            <use href="#icon-arrow-up-right" />
+                                        </svg>
+                                    </a>
+                                    <button type="button" class="pc-link pc-case" data-case="querylab"
+                                        aria-haspopup="dialog">
+                                        <svg width="12" height="12" aria-hidden="true">
+                                            <use href="#icon-arrow-up-right" />
+                                        </svg> Deep dive
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article id="p-aqi" class="project-card reveal" data-cat="ml" data-category="ml web"
+                        style="--delay:.06s">
+                        <div class="pc-band">
+                            <div class="pc-band-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"
+                                    stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                    stroke-linejoin="round">
+                                    <path d="M3 3v18h18" />
+                                    <path d="M7 14l4-4 4 4 5-7" />
+                                </svg></div>
+                            <div class="pc-band-title">
+                                <h3>AQI Prediction Pipeline</h3>
+                                <span class="pc-cat">Web App · Gradient Boosting</span>
+                            </div>
+                            <span class="pc-live-badge"><span class="live-dot"></span>API</span>
+                        </div>
+                        <div class="pc-body">
+                            <p>Flask app that predicts AQI for Indian cities from scraped real-time pollutant data —
+                                benchmarked 10+ models (XGBoost, LightGBM, CatBoost) and serves health advisories.</p>
+                            <div class="pc-metric">
+                                <span class="pc-metric-label">Models</span>
+                                <div class="pc-metric-bar"><i style="--w:77%"></i></div>
+                                <span class="pc-metric-val">10+</span>
+                            </div>
+                            <div class="tech">
+                                <span>Python</span><span>Flask</span><span>XGBoost</span><span>LightGBM</span><span>CatBoost</span>
+                            </div>
+                            <div class="pc-foot">
+                                <span class="pc-num">02</span>
+                                <div class="pc-links">
+                                    <a class="pc-link"
+                                        href="https://github.com/BlamerX/Air-Quality-Index-Prediction-Website"
+                                        target="_blank" rel="noopener">
+                                        <svg width="12" height="12" aria-hidden="true">
+                                            <use href="#icon-github" />
+                                        </svg>GitHub
+                                    </a>
+                                    <a class="pc-link is-kaggle"
+                                        href="https://www.kaggle.com/code/blamerx/india-air-quality-index-eda-prediction"
+                                        target="_blank" rel="noopener">
+                                        <svg width="12" height="12" aria-hidden="true">
+                                            <use href="#icon-kaggle" />
+                                        </svg>Kaggle
+                                    </a>
+                                    <a class="pc-link is-live" href="https://aqi-vov2.onrender.com" target="_blank"
+                                        rel="noopener">
+                                        <span class="dot"></span> Live API <svg width="12" height="12"
+                                            aria-hidden="true">
+                                            <use href="#icon-arrow-up-right" />
+                                        </svg>
+                                    </a>
+                                    <button type="button" class="pc-link pc-case" data-case="aqi"
+                                        aria-haspopup="dialog">
+                                        <svg width="12" height="12" aria-hidden="true">
+                                            <use href="#icon-arrow-up-right" />
+                                        </svg> Deep dive
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article id="p-skin" class="project-card reveal" data-cat="vision" data-category="ml vision"
+                        style="--delay:.12s">
+                        <div class="pc-band">
+                            <div class="pc-band-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"
+                                    stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                    stroke-linejoin="round">
+                                    <path d="M22 12h-4l-3 9L9 3l-3 9H2" />
+                                </svg></div>
+                            <div class="pc-band-title">
+                                <h3>Skin Cancer Classification</h3>
+                                <span class="pc-cat">Computer Vision · Medical</span>
+                            </div>
+                        </div>
+                        <div class="pc-body">
+                            <p>DenseNet121 classifier for 7 skin-disease classes across 9,000+ dermoscopic images,
+                                crossing 90% accuracy with heavy augmentation.</p>
+                            <div class="pc-metric">
+                                <span class="pc-metric-label">Accuracy</span>
+                                <div class="pc-metric-bar"><i style="--w:90%"></i></div>
+                                <span class="pc-metric-val">90%+</span>
+                            </div>
+                            <div class="tech"><span>TensorFlow</span><span>DenseNet121</span><span>OpenCV</span></div>
+                            <div class="pc-foot">
+                                <span class="pc-num">03</span>
+                                <div class="pc-links">
+                                    <a class="pc-link"
+                                        href="https://github.com/BlamerX/Deep-Learning-Projects/tree/master/Skin%20Disease%20Classification"
+                                        target="_blank" rel="noopener">
+                                        <svg width="12" height="12" aria-hidden="true">
+                                            <use href="#icon-github" />
+                                        </svg>GitHub
+                                    </a>
+                                    <a class="pc-link is-kaggle"
+                                        href="https://www.kaggle.com/code/blamerx/skin-cancer-classification-densenet121-and-aug"
+                                        target="_blank" rel="noopener">
+                                        <svg width="12" height="12" aria-hidden="true">
+                                            <use href="#icon-kaggle" />
+                                        </svg>Kaggle
+                                    </a>
+                                    <button type="button" class="pc-link pc-case" data-case="skin"
+                                        aria-haspopup="dialog">
+                                        <svg width="12" height="12" aria-hidden="true">
+                                            <use href="#icon-arrow-up-right" />
+                                        </svg> Deep dive
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article id="p-birdclef" class="project-card reveal" data-cat="ml" data-category="ml"
+                        style="--delay:.18s">
+                        <div class="pc-band">
+                            <div class="pc-band-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"
+                                    stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                    stroke-linejoin="round">
+                                    <path d="M2 10v3" />
+                                    <path d="M6 6v11" />
+                                    <path d="M10 3v18" />
+                                    <path d="M14 8v7" />
+                                    <path d="M18 5v13" />
+                                    <path d="M22 10v3" />
+                                </svg></div>
+                            <div class="pc-band-title">
+                                <h3>BirdCLEF+ 2026</h3>
+                                <span class="pc-cat">Audio ML · Kaggle Competition</span>
+                            </div>
+                        </div>
+                        <div class="pc-body">
+                            <p>Identifies bird and frog species from Pantanal wetland soundscapes — linear probes
+                                trained on Perch v2 embeddings, iterated through six logged model versions.</p>
+                            <div class="pc-metric">
+                                <span class="pc-metric-label">Species</span>
+                                <div class="pc-metric-bar"><i style="--w:85%"></i></div>
+                                <span class="pc-metric-val">650+</span>
+                            </div>
+                            <div class="tech">
+                                <span>TensorFlow</span><span>Perch v2</span><span>Audio</span><span>ROC-AUC</span>
+                            </div>
+                            <div class="pc-foot">
+                                <span class="pc-num">04</span>
+                                <div class="pc-links">
+                                    <a class="pc-link"
+                                        href="https://github.com/BlamerX/Kaggle-Competitions/tree/main/BirdCLEF%2B%202026"
+                                        target="_blank" rel="noopener">
+                                        <svg width="12" height="12" aria-hidden="true">
+                                            <use href="#icon-github" />
+                                        </svg>GitHub
+                                    </a>
+                                    <a class="pc-link is-kaggle"
+                                        href="https://www.kaggle.com/code/blamerx/birdclef-2026-training"
+                                        target="_blank" rel="noopener">
+                                        <svg width="12" height="12" aria-hidden="true">
+                                            <use href="#icon-kaggle" />
+                                        </svg>Kaggle
+                                    </a>
+                                    <button type="button" class="pc-link pc-case" data-case="birdclef"
+                                        aria-haspopup="dialog">
+                                        <svg width="12" height="12" aria-hidden="true">
+                                            <use href="#icon-arrow-up-right" />
+                                        </svg> Deep dive
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article id="p-playground" class="project-card reveal" data-cat="ml" data-category="ml"
+                        style="--delay:.24s">
+                        <div class="pc-band">
+                            <div class="pc-band-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"
+                                    stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                    stroke-linejoin="round">
+                                    <path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6" />
+                                    <path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18" />
+                                    <path d="M4 22h16" />
+                                    <path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22" />
+                                    <path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22" />
+                                    <path d="M18 2H6v7a6 6 0 0 0 12 0V2Z" />
+                                </svg></div>
+                            <div class="pc-band-title">
+                                <h3>Kaggle Playground Solutions</h3>
+                                <span class="pc-cat">Competitive ML · Tabular</span>
+                            </div>
+                        </div>
+                        <div class="pc-body">
+                            <p>Season 6 Playground builds — EV interest, F1 pit stops, irrigation need — logged over
+                                140 experiments of stacking, pseudo-labelling and knowledge distillation.</p>
+                            <div class="pc-metric">
+                                <span class="pc-metric-label">Experiments</span>
+                                <div class="pc-metric-bar"><i style="--w:92%"></i></div>
+                                <span class="pc-metric-val">140+</span>
+                            </div>
+                            <div class="tech">
+                                <span>Python</span><span>XGBoost</span><span>LightGBM</span><span>CatBoost</span>
+                            </div>
+                            <div class="pc-foot">
+                                <span class="pc-num">05</span>
+                                <div class="pc-links">
+                                    <a class="pc-link"
+                                        href="https://github.com/BlamerX/Kaggle-Playground-Predection-Competition"
+                                        target="_blank" rel="noopener">
+                                        <svg width="12" height="12" aria-hidden="true">
+                                            <use href="#icon-github" />
+                                        </svg>GitHub
+                                    </a>
+                                    <button type="button" class="pc-link pc-case" data-case="playground"
+                                        aria-haspopup="dialog">
+                                        <svg width="12" height="12" aria-hidden="true">
+                                            <use href="#icon-arrow-up-right" />
+                                        </svg> Deep dive
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article id="p-stock" class="project-card reveal" data-cat="web" data-category="web ml"
+                        style="--delay:.3s">
+                        <div class="pc-band">
+                            <div class="pc-band-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"
+                                    stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                    stroke-linejoin="round">
+                                    <path d="m3 17 6-6 4 4 8-8" />
+                                    <path d="M14 7h7v7" />
+                                </svg></div>
+                            <div class="pc-band-title">
+                                <h3>Stock Price Prediction</h3>
+                                <span class="pc-cat">Web App · Time Series</span>
+                            </div>
+                            <span class="pc-live-badge"><span class="live-dot"></span>Live</span>
+                        </div>
+                        <div class="pc-body">
+                            <p>A deployed Streamlit app that forecasts the next 5 trading days for any Yahoo Finance
+                                ticker with an LSTM trained on historical price data.</p>
+                            <div class="pc-metric">
+                                <span class="pc-metric-label">Forecast</span>
+                                <div class="pc-metric-bar"><i style="--w:65%"></i></div>
+                                <span class="pc-metric-val">5 days</span>
+                            </div>
+                            <div class="tech">
+                                <span>Python</span><span>Streamlit</span><span>Plotly</span><span>Yfinance</span>
+                            </div>
+                            <div class="pc-foot">
+                                <span class="pc-num">06</span>
+                                <div class="pc-links">
+                                    <a class="pc-link" href="https://github.com/BlamerX/Stock-Price-Prediction-WebSite"
+                                        target="_blank" rel="noopener">
+                                        <svg width="12" height="12" aria-hidden="true">
+                                            <use href="#icon-github" />
+                                        </svg>GitHub
+                                    </a>
+                                    <a class="pc-link is-kaggle"
+                                        href="https://www.kaggle.com/code/blamerx/lstm-for-beginners-yfinance"
+                                        target="_blank" rel="noopener">
+                                        <svg width="12" height="12" aria-hidden="true">
+                                            <use href="#icon-kaggle" />
+                                        </svg>Kaggle
+                                    </a>
+                                    <a class="pc-link is-live"
+                                        href="https://stock-price-prediction-website.streamlit.app/" target="_blank"
+                                        rel="noopener">
+                                        <span class="dot"></span> Live demo <svg width="12" height="12"
+                                            aria-hidden="true">
+                                            <use href="#icon-arrow-up-right" />
+                                        </svg>
+                                    </a>
+                                    <button type="button" class="pc-link pc-case" data-case="stock"
+                                        aria-haspopup="dialog">
+                                        <svg width="12" height="12" aria-hidden="true">
+                                            <use href="#icon-arrow-up-right" />
+                                        </svg> Deep dive
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article id="p-sign" class="project-card reveal" data-cat="vision" data-category="vision"
+                        style="--delay:.36s">
+                        <div class="pc-band">
+                            <div class="pc-band-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"
+                                    stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                    stroke-linejoin="round">
+                                    <path
+                                        d="M18 11V7a2 2 0 0 0-2-2h-1V3a2 2 0 0 0-2-2h-2a2 2 0 0 0-2 2v2H8a2 2 0 0 0-2 2v4" />
+                                    <path
+                                        d="M18 11h2a2 2 0 0 1 2 2v4a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4v-4a2 2 0 0 1 2-2h2" />
+                                </svg></div>
+                            <div class="pc-band-title">
+                                <h3>Sign Language Detection</h3>
+                                <span class="pc-cat">Computer Vision · Classification</span>
+                            </div>
+                        </div>
+                        <div class="pc-body">
+                            <p>CNNs over ASL digit key-points and ISL alphabet images, with EDA across both sign
+                                languages — reaching 100% classification accuracy on the digit set.</p>
+                            <div class="pc-metric">
+                                <span class="pc-metric-label">Accuracy</span>
+                                <div class="pc-metric-bar"><i style="--w:100%"></i></div>
+                                <span class="pc-metric-val">100%</span>
+                            </div>
+                            <div class="tech">
+                                <span>Python</span><span>OpenCV</span><span>CNN</span><span>TensorFlow</span>
+                            </div>
+                            <div class="pc-foot">
+                                <span class="pc-num">07</span>
+                                <div class="pc-links">
+                                    <a class="pc-link"
+                                        href="https://github.com/BlamerX/Deep-Learning-Projects/tree/master/Sign%20Languages%20Detection"
+                                        target="_blank" rel="noopener">
+                                        <svg width="12" height="12" aria-hidden="true">
+                                            <use href="#icon-github" />
+                                        </svg>GitHub
+                                    </a>
+                                    <a class="pc-link is-kaggle"
+                                        href="https://www.kaggle.com/code/blamerx/sign-language-eda-100-acc"
+                                        target="_blank" rel="noopener">
+                                        <svg width="12" height="12" aria-hidden="true">
+                                            <use href="#icon-kaggle" />
+                                        </svg>Kaggle
+                                    </a>
+                                    <button type="button" class="pc-link pc-case" data-case="sign"
+                                        aria-haspopup="dialog">
+                                        <svg width="12" height="12" aria-hidden="true">
+                                            <use href="#icon-arrow-up-right" />
+                                        </svg> Deep dive
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article id="p-gan" class="project-card reveal" data-cat="ml" data-category="ml vision"
+                        style="--delay:.42s">
+                        <div class="pc-band">
+                            <div class="pc-band-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"
+                                    stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                    stroke-linejoin="round">
+                                    <circle cx="12" cy="12" r="9" />
+                                    <path d="M12 3v18M3 12h18" />
+                                    <circle cx="12" cy="12" r="3" />
+                                </svg></div>
+                            <div class="pc-band-title">
+                                <h3>Portrait Generation with GANs</h3>
+                                <span class="pc-cat">Deep Learning · Generative</span>
+                            </div>
+                        </div>
+                        <div class="pc-body">
+                            <p>A GAN pitted generator against discriminator over 10k+ WikiArt paintings until its
+                                portraits blend into the source gallery.</p>
+                            <div class="pc-metric">
+                                <span class="pc-metric-label">Match</span>
+                                <div class="pc-metric-bar"><i style="--w:80%"></i></div>
+                                <span class="pc-metric-val">80%</span>
+                            </div>
+                            <div class="tech">
+                                <span>Python</span><span>TensorFlow</span><span>Keras</span><span>GAN</span><span>WikiArt</span>
+                            </div>
+                            <div class="pc-foot">
+                                <span class="pc-num">08</span>
+                                <div class="pc-links">
+                                    <a class="pc-link" href="https://github.com/BlamerX/Portrait-Generation-Using-GANs"
+                                        target="_blank" rel="noopener">
+                                        <svg width="12" height="12" aria-hidden="true">
+                                            <use href="#icon-github" />
+                                        </svg>GitHub
+                                    </a>
+                                    <a class="pc-link is-kaggle"
+                                        href="https://www.kaggle.com/code/blamerx/beyond-the-canvas" target="_blank"
+                                        rel="noopener">
+                                        <svg width="12" height="12" aria-hidden="true">
+                                            <use href="#icon-kaggle" />
+                                        </svg>Kaggle
+                                    </a>
+                                    <button type="button" class="pc-link pc-case" data-case="gan"
+                                        aria-haspopup="dialog">
+                                        <svg width="12" height="12" aria-hidden="true">
+                                            <use href="#icon-arrow-up-right" />
+                                        </svg> Deep dive
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article id="p-age" class="project-card reveal" data-cat="vision" data-category="ml vision"
+                        style="--delay:.48s">
+                        <div class="pc-band">
+                            <div class="pc-band-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"
+                                    stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                    stroke-linejoin="round">
+                                    <circle cx="12" cy="8" r="4" />
+                                    <path d="M20 21a8 8 0 0 0-16 0" />
+                                </svg></div>
+                            <div class="pc-band-title">
+                                <h3>Age &amp; Gender Predictor</h3>
+                                <span class="pc-cat">Computer Vision · Regression</span>
+                            </div>
+                        </div>
+                        <div class="pc-body">
+                            <p>Two CNN models estimating age (0–116) and gender from 20,000+ UTKFace faces, shipped
+                                as reusable .h5 models with a combined prediction notebook.</p>
+                            <div class="pc-metric">
+                                <span class="pc-metric-label">Faces</span>
+                                <div class="pc-metric-bar"><i style="--w:80%"></i></div>
+                                <span class="pc-metric-val">20k+</span>
+                            </div>
+                            <div class="tech">
+                                <span>Keras</span><span>CNN</span><span>UTKFace</span><span>OpenCV</span>
+                            </div>
+                            <div class="pc-foot">
+                                <span class="pc-num">09</span>
+                                <div class="pc-links">
+                                    <a class="pc-link" href="https://github.com/BlamerX/Age-and-Gender-Predictor"
+                                        target="_blank" rel="noopener">
+                                        <svg width="12" height="12" aria-hidden="true">
+                                            <use href="#icon-github" />
+                                        </svg>GitHub
+                                    </a>
+                                    <button type="button" class="pc-link pc-case" data-case="age"
+                                        aria-haspopup="dialog">
+                                        <svg width="12" height="12" aria-hidden="true">
+                                            <use href="#icon-arrow-up-right" />
+                                        </svg> Deep dive
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </article>
+
+                </div>
+
+            </div>
+        </section>
+</body>
+</html>
