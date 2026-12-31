@@ -4767,7 +4767,7 @@ body.case-open {
 body.resume-open { overflow: hidden; }
 
 .resume-overlay {
-  position: fixed; inset: 0; z-index: 95;
+  position: fixed; inset: 0; z-index: 250;
   display: grid; place-items: center;
   padding: clamp(14px, 3.2vh, 34px);
   background: color-mix(in srgb, var(--text) 52%, transparent);
