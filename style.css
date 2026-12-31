@@ -24,6 +24,8 @@
   --cat-web-soft: rgba(13, 148, 136, 0.09);
   --cat-nlp: #0369a1;
   --cat-nlp-soft: rgba(3, 105, 161, 0.09);
+  --cat-genai: #3730a3;
+  --cat-genai-soft: rgba(55, 48, 163, 0.08);
   --kaggle: #20beff;
   /* #20beff is only 1.8:1 as text, so anything written in the Kaggle blue uses
      this darkened same-hue value while fills, dots and rings keep --kaggle */
@@ -2440,7 +2442,7 @@ body::after {
     var(--cat-color, var(--accent)),
     transparent 65%
   );
-  opacity: 0.14;
+  opacity: 0.09;
   pointer-events: none;
   transition:
     transform 1.4s var(--ease-out),
@@ -2448,7 +2450,7 @@ body::after {
 }
 .project-card:hover .pc-band::before {
   transform: translate(-34px, 16px) scale(1.45);
-  opacity: 0.24;
+  opacity: 0.16;
 }
 .pc-band::after {
   content: "";
@@ -2510,6 +2512,8 @@ body::after {
 .pc-band-title {
   flex: 1;
   min-width: 0;
+  position: relative;
+  z-index: 1;
 }
 .pc-band-title h3 {
   margin: 0;
@@ -2545,6 +2549,8 @@ body::after {
   background: var(--cat-color, var(--accent));
 }
 .pc-live-badge {
+  position: relative;
+  z-index: 1;
   display: inline-flex;
   align-items: center;
   gap: 5px;
@@ -2776,16 +2782,19 @@ body::after {
   --cat-color: var(--cat-nlp);
   --cat-soft: var(--cat-nlp-soft);
 }
+.project-card[data-cat="genai"] {
+  --cat-color: var(--cat-genai);
+  --cat-soft: var(--cat-genai-soft);
+}
 #p-gan { --cat-color: #7c62c1; }
 #p-skin { --cat-color: #c65384; }
 #p-stock { --cat-color: #279070; }
-#p-resume { --cat-color: #4a6fc0; }
+#p-querylab { --cat-color: #3730a3; }
 #p-sign { --cat-color: #3395b8; }
 #p-aqi { --cat-color: #4f9e57; }
 #p-playground { --cat-color: #b8862a; }
 #p-birdclef { --cat-color: #7d9433; }
 #p-age { --cat-color: #a855ad; }
-#p-fake { --cat-color: #c05a3a; }
 .project-card[id^="p-"] {
   --cat-soft: color-mix(in srgb, var(--cat-color) 9%, var(--bg-2));
 }
